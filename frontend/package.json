@@ -1,0 +1,23 @@
+{
+  "name": "yanjian-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "demo": "vite --mode demo --port 5174",
+    "prism": "vite --mode prism",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "lucide-vue-next": "^0.544.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "@playwright/test": "^1.56.0",
+    "prettier": "^3.6.0"
+  }
+}

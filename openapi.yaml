@@ -1,0 +1,1983 @@
+openapi: 3.0.3
+info:
+  title: 校园研讨室预约与候补平台 API
+  version: 0.1.0
+  description: |
+    2026-12-11 接口草案，与 docs/design.md 配套，供两人并行开发使用。
+    基础路径为 /api，业务时区为 Asia/Shanghai。具体时间戳使用带偏移的 RFC3339，业务日期使用 YYYY-MM-DD。
+    每人未来有效预约上限 3 个，有效候补上限 5 个。候补加入和自动递补在开始前 30 分钟截止。
+    会话 Cookie 为 room_session。先 GET /auth/session 取得 CSRF 令牌；所有写操作携带 X-CSRF-Token。
+    写操作同时校验 Origin 或 Referer 与配置来源一致。登录重新生成会话并返回新令牌。
+    注册创建普通账号，完成后调用登录接口。退出销毁会话，随后可重新获取匿名会话。
+    日程及个人状态支持 ETag，认证通过后才处理条件请求。其余响应默认 Cache-Control 为 no-store。
+    503 TRANSACTION_RETRY_EXHAUSTED 表示服务器已有限重试完整事务，前端先刷新状态，再让用户决定后续操作。
+    事务最多尝试 3 次，对 40001 和 40P01 完整重试；资格边界按每次尝试的检查时刻判定。
+    文档示例为开发数据。Prism 用于固定响应及结构验证，连续业务状态和会话生命周期由真实后端验收。
+  license:
+    name: 项目接口契约
+servers:
+  - url: /api
+    description: Vite 同源代理或 Express 同源托管
+tags:
+  - name: config
+    description: 固定节次与公开业务参数
+  - name: auth
+    description: 账号和会话
+  - name: schedule
+    description: 房间及日程
+  - name: me
+    description: 个人业务记录
+  - name: reservations
+    description: 预约操作
+  - name: waitlist
+    description: 候补操作
+  - name: notifications
+    description: 个人通知
+  - name: admin
+    description: 管理员资料与开放安排
+security:
+  - sessionCookie: []
+
+paths:
+  /config:
+    get:
+      tags: [config]
+      operationId: getConfig
+      summary: 读取业务参数与服务器时间
+      description: 匿名可用；前端使用固定节次及限制生成表单，服务器执行最终校验。
+      security: []
+      responses:
+        '200':
+          description: 配置；此响应使用 Cache-Control 为 no-store。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Config'
+              example:
+                timezone: Asia/Shanghai
+                serverTime: '2026-12-11T09:00:00+08:00'
+                bookingWindowDays: 7
+                maxFutureReservations: 3
+                maxActiveWaitlists: 5
+                waitlistCutoffMinutes: 30
+                pollIntervalSeconds: 3
+                slots:
+                  - {slotIndex: 1, startTime: '08:00', endTime: '10:00'}
+                  - {slotIndex: 2, startTime: '10:00', endTime: '12:00'}
+                  - {slotIndex: 3, startTime: '12:00', endTime: '14:00'}
+                  - {slotIndex: 4, startTime: '14:00', endTime: '16:00'}
+                  - {slotIndex: 5, startTime: '16:00', endTime: '18:00'}
+                  - {slotIndex: 6, startTime: '18:00', endTime: '20:00'}
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/session:
+    get:
+      tags: [auth]
+      operationId: getSession
+      summary: 获取当前身份及 CSRF 令牌
+      description: |
+        匿名调用建立匿名会话并设置 Cookie，user 为 null。会话有效期为 8 小时。
+        令牌通过 JSON 返回，前端写请求放入 X-CSRF-Token。此响应使用 Cache-Control 为 no-store。
+      security: []
+      responses:
+        '200':
+          description: 当前身份或匿名身份。
+          headers:
+            Set-Cookie:
+              $ref: '#/components/headers/SessionCookie'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+              examples:
+                anonymous:
+                  value:
+                    user: null
+                    csrfToken: demo-anonymous-csrf-token-00000001
+                    expiresAt: '2026-12-11T17:00:00+08:00'
+                signedIn:
+                  value:
+                    user:
+                      id: '11111111-1111-4111-8111-111111111111'
+                      username: student_a
+                      displayName: 同学A
+                      role: user
+                    csrfToken: demo-authenticated-csrf-token-001
+                    expiresAt: '2026-12-11T17:00:00+08:00'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/register:
+    post:
+      tags: [auth]
+      operationId: register
+      summary: 注册普通账号
+      description: 使用匿名会话的 CSRF 令牌；创建后由前端进入登录流程。角色由服务端固定为 user。
+      security:
+        - csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterInput'
+            example:
+              username: student_a
+              displayName: 同学A
+              password: DemoOnly-Password-2026
+      responses:
+        '201':
+          description: 创建成功。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              example:
+                id: '11111111-1111-4111-8111-111111111111'
+                username: student_a
+                displayName: 同学A
+                role: user
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/login:
+    post:
+      tags: [auth]
+      operationId: login
+      summary: 建立登录会话
+      description: 使用匿名会话的 CSRF 令牌；成功后轮换会话标识与令牌，前端更新令牌并清理旧账号快照。
+      security:
+        - csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+            example: {username: student_a, password: DemoOnly-Password-2026}
+      responses:
+        '200':
+          description: 登录成功，返回新会话；Cookie 属性与会话接口一致。
+          headers:
+            Set-Cookie:
+              $ref: '#/components/headers/SessionCookie'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+              example:
+                user:
+                  id: '11111111-1111-4111-8111-111111111111'
+                  username: student_a
+                  displayName: 同学A
+                  role: user
+                csrfToken: demo-authenticated-csrf-token-001
+                expiresAt: '2026-12-11T17:00:00+08:00'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          description: INVALID_CREDENTIALS，统一提示账号或密码校验失败。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example: {code: INVALID_CREDENTIALS, message: 请核对账号与密码}
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      summary: 退出并撤销会话
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      responses:
+        '204':
+          description: 服务端会话销毁，清除 Cookie。前端清理身份、令牌和 ETag 快照。
+          headers:
+            Set-Cookie:
+              description: 清除 room_session Cookie，Max-Age 为 0。
+              schema: {type: string}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /rooms:
+    get:
+      tags: [schedule]
+      operationId: listRooms
+      summary: 分页查询房间资料
+      parameters:
+        - $ref: '#/components/parameters/MinCapacity'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          $ref: '#/components/responses/RoomPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /rooms/{roomId}:
+    parameters:
+      - $ref: '#/components/parameters/RoomId'
+    get:
+      tags: [schedule]
+      operationId: getRoom
+      summary: 读取房间详情
+      responses:
+        '200':
+          $ref: '#/components/responses/Room'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /schedule:
+    get:
+      tags: [schedule]
+      operationId: getSchedule
+      summary: 读取某日各房间的节次状态
+      description: |
+        date 在本地今天起的 7 日窗口内，房间按 id 稳定排序并分页，节次按 slotIndex 排序。
+        仅返回公共占用状态及当前用户的记录标识和操作资格。默认每 3 秒查询。
+        ETag 对应当前用户及完整查询 URL 的表示；时间边界造成的表示变化也更新 ETag。
+        使用 Cookie 认证之后再检查条件请求。前端保留上次正文，304 时保持当前表示。
+      parameters:
+        - $ref: '#/components/parameters/Date'
+        - $ref: '#/components/parameters/MinCapacity'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: 日程表示。
+          headers:
+            ETag: {$ref: '#/components/headers/ETag'}
+            Cache-Control: {$ref: '#/components/headers/PrivateCache'}
+            Vary: {$ref: '#/components/headers/VaryCookie'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SchedulePage'}
+              example:
+                date: '2026-12-14'
+                timezone: Asia/Shanghai
+                page: 1
+                pageSize: 20
+                total: 1
+                items:
+                  - room:
+                      id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+                      name: 研讨室A
+                      location: 图书馆二层
+                      capacity: 6
+                      description: 配有白板
+                    cells:
+                      - slotIndex: 1
+                        startsAt: '2026-12-14T08:00:00+08:00'
+                        endsAt: '2026-12-14T10:00:00+08:00'
+                        waitlistClosesAt: '2026-12-14T07:30:00+08:00'
+                        state: available
+                        closedReason: null
+                        waitlistCount: 0
+                        myReservationId: null
+                        myWaitlistId: null
+                        canReserve: true
+                        reserveBlockCode: null
+                        canJoinWaitlist: false
+                        waitlistBlockCode: SLOT_AVAILABLE
+                      - slotIndex: 2
+                        startsAt: '2026-12-14T10:00:00+08:00'
+                        endsAt: '2026-12-14T12:00:00+08:00'
+                        waitlistClosesAt: '2026-12-14T09:30:00+08:00'
+                        state: available
+                        closedReason: null
+                        waitlistCount: 0
+                        myReservationId: null
+                        myWaitlistId: null
+                        canReserve: true
+                        reserveBlockCode: null
+                        canJoinWaitlist: false
+                        waitlistBlockCode: SLOT_AVAILABLE
+                      - slotIndex: 3
+                        startsAt: '2026-12-14T12:00:00+08:00'
+                        endsAt: '2026-12-14T14:00:00+08:00'
+                        waitlistClosesAt: '2026-12-14T11:30:00+08:00'
+                        state: available
+                        closedReason: null
+                        waitlistCount: 0
+                        myReservationId: null
+                        myWaitlistId: null
+                        canReserve: true
+                        reserveBlockCode: null
+                        canJoinWaitlist: false
+                        waitlistBlockCode: SLOT_AVAILABLE
+                      - slotIndex: 4
+                        startsAt: '2026-12-14T14:00:00+08:00'
+                        endsAt: '2026-12-14T16:00:00+08:00'
+                        waitlistClosesAt: '2026-12-14T13:30:00+08:00'
+                        state: occupied
+                        closedReason: null
+                        waitlistCount: 1
+                        myReservationId: null
+                        myWaitlistId: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
+                        canReserve: false
+                        reserveBlockCode: SLOT_TAKEN
+                        canJoinWaitlist: false
+                        waitlistBlockCode: ALREADY_WAITLISTED
+                      - slotIndex: 5
+                        startsAt: '2026-12-14T16:00:00+08:00'
+                        endsAt: '2026-12-14T18:00:00+08:00'
+                        waitlistClosesAt: '2026-12-14T15:30:00+08:00'
+                        state: available
+                        closedReason: null
+                        waitlistCount: 0
+                        myReservationId: null
+                        myWaitlistId: null
+                        canReserve: true
+                        reserveBlockCode: null
+                        canJoinWaitlist: false
+                        waitlistBlockCode: SLOT_AVAILABLE
+                      - slotIndex: 6
+                        startsAt: '2026-12-14T18:00:00+08:00'
+                        endsAt: '2026-12-14T20:00:00+08:00'
+                        waitlistClosesAt: '2026-12-14T17:30:00+08:00'
+                        state: available
+                        closedReason: null
+                        waitlistCount: 0
+                        myReservationId: null
+                        myWaitlistId: null
+                        canReserve: true
+                        reserveBlockCode: null
+                        canJoinWaitlist: false
+                        waitlistBlockCode: SLOT_AVAILABLE
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /me/state:
+    get:
+      tags: [me]
+      operationId: getMyState
+      summary: 读取个人轮询快照
+      description: |
+        默认每 3 秒查询，写操作完成后立即刷新。预约包含进行中和未来 confirmed 记录，按开始时间、id 排序。
+        候补仅包含截止前的 waiting，按 queue_order 排序；最近 20 条通知按 createdAt、id 倒序。
+        futureReservationCount 按开始时间晚于当前时刻统计，activeWaitlistCount 按有效截止条件统计。
+        响应保持稳定字段，服务器当前时间由 /config 提供。用户或 URL 改变时使用独立客户端快照。
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: 当前用户快照。
+          headers:
+            ETag: {$ref: '#/components/headers/ETag'}
+            Cache-Control: {$ref: '#/components/headers/PrivateCache'}
+            Vary: {$ref: '#/components/headers/VaryCookie'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/MyState'}
+              examples:
+                empty:
+                  value:
+                    reservations: []
+                    waitlists: []
+                    notifications: []
+                    unreadNotificationCount: 0
+                    futureReservationCount: 0
+                    activeWaitlistCount: 0
+                waitingForB:
+                  value:
+                    reservations: []
+                    waitlists:
+                      - id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
+                        userId: "22222222-2222-4222-8222-222222222222"
+                        ownerDisplayName: "同学B"
+                        roomId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+                        roomName: "研讨室A"
+                        date: "2026-12-14"
+                        slotIndex: 4
+                        startsAt: "2026-12-14T14:00:00+08:00"
+                        endsAt: "2026-12-14T16:00:00+08:00"
+                        waitlistClosesAt: "2026-12-14T13:30:00+08:00"
+                        purpose: "小组研讨"
+                        attendees: 3
+                        status: "waiting"
+                        reason: null
+                        position: 1
+                        promotedReservationId: null
+                        canLeave: true
+                        createdAt: "2026-12-11T09:15:00+08:00"
+                        updatedAt: "2026-12-11T09:15:00+08:00"
+                    notifications: []
+                    unreadNotificationCount: 0
+                    futureReservationCount: 0
+                    activeWaitlistCount: 1
+                promotedForB:
+                  value:
+                    reservations:
+                      - id: "ffffffff-ffff-4fff-8fff-ffffffffffff"
+                        userId: "22222222-2222-4222-8222-222222222222"
+                        ownerDisplayName: "同学B"
+                        roomId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+                        roomName: "研讨室A"
+                        date: "2026-12-14"
+                        slotIndex: 4
+                        startsAt: "2026-12-14T14:00:00+08:00"
+                        endsAt: "2026-12-14T16:00:00+08:00"
+                        purpose: "小组研讨"
+                        attendees: 3
+                        status: "confirmed"
+                        cancellationReason: null
+                        canCancel: true
+                        canEdit: true
+                        createdAt: "2026-12-11T09:20:00+08:00"
+                        updatedAt: "2026-12-11T09:20:00+08:00"
+                    waitlists: []
+                    notifications:
+                      - id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee"
+                        type: "WAITLIST_PROMOTED"
+                        message: "您已递补取得研讨室A的预约，请查看预约详情"
+                        reservationId: "ffffffff-ffff-4fff-8fff-ffffffffffff"
+                        waitlistId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
+                        readAt: null
+                        createdAt: "2026-12-11T09:20:00+08:00"
+                    unreadNotificationCount: 1
+                    futureReservationCount: 1
+                    activeWaitlistCount: 0
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /me/reservations:
+    get:
+      tags: [me]
+      operationId: listMyReservations
+      summary: 分页查询个人预约
+      description: upcoming 包含进行中及未来有效预约，history 包含取消及已结束记录；按 date、slotIndex、id 倒序。
+      parameters:
+        - name: scope
+          in: query
+          schema: {type: string, enum: [upcoming, history], default: upcoming}
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: 个人预约列表。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ReservationPage'}
+              example: {items: [], page: 1, pageSize: 20, total: 0}
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /me/waitlists:
+    get:
+      tags: [me]
+      operationId: listMyWaitlists
+      summary: 分页查询个人候补
+      description: active 包含有效 waiting；history 包含其余有效状态，包含按时间投影为 expired 的记录。按创建时间、id 倒序。
+      parameters:
+        - name: scope
+          in: query
+          schema: {type: string, enum: [active, history], default: active}
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: 个人候补列表。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WaitlistPage'}
+              example: {items: [], page: 1, pageSize: 20, total: 0}
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /reservations:
+    post:
+      tags: [reservations]
+      operationId: createReservation
+      summary: 预约空闲节次
+      description: |
+        检查开放规律、日期窗口、开始时间、容量和配额，检查同节次预约及当前排队关系。
+        成功后同事务撤销本人同日期同节次的其他候补并生成通知。
+        重复提交由业务检查及唯一约束转为明确的 409，前端刷新个人状态。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      requestBody:
+        $ref: '#/components/requestBodies/Application'
+      responses:
+        '201':
+          description: 预约成功。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CreateReservationResult'}
+              example:
+                reservation:
+                  id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+                  userId: '11111111-1111-4111-8111-111111111111'
+                  ownerDisplayName: 同学A
+                  roomId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+                  roomName: 研讨室A
+                  date: '2026-12-14'
+                  slotIndex: 4
+                  startsAt: '2026-12-14T14:00:00+08:00'
+                  endsAt: '2026-12-14T16:00:00+08:00'
+                  purpose: 项目小组讨论
+                  attendees: 4
+                  status: confirmed
+                  cancellationReason: null
+                  canCancel: true
+                  canEdit: true
+                  createdAt: '2026-12-11T09:10:00+08:00'
+                  updatedAt: '2026-12-11T09:10:00+08:00'
+                cancelledWaitlistIds: []
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/RetryExhausted'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /reservations/{reservationId}:
+    parameters:
+      - $ref: '#/components/parameters/ReservationId'
+    patch:
+      tags: [reservations]
+      operationId: updateReservation
+      summary: 更新本人预约用途或人数
+      description: 开始前可修改 confirmed 预约的用途或人数。房间和节次由原申请确定。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ReservationUpdate'}
+            example: {purpose: 项目方案讨论, attendees: 5}
+      responses:
+        '200':
+          $ref: '#/components/responses/Reservation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/RetryExhausted'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [reservations]
+      operationId: cancelReservation
+      summary: 取消本人预约并尝试自动递补
+      description: |
+        在开始前取消。取消、候补递补、同用户其他候补撤销和结果通知属于一个事务。
+        到达候补截止时仅取消原预约。重复取消返回原记录，promotionPerformed 为 false。
+        响应仅展示调用者自己的预约和是否发生递补，递补用户的详情通过其个人接口获取。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      responses:
+        '200':
+          description: 取消的最终状态。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CancelReservationResult'}
+              example:
+                reservation:
+                  id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+                  userId: '11111111-1111-4111-8111-111111111111'
+                  ownerDisplayName: 同学A
+                  roomId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+                  roomName: 研讨室A
+                  date: '2026-12-14'
+                  slotIndex: 4
+                  startsAt: '2026-12-14T14:00:00+08:00'
+                  endsAt: '2026-12-14T16:00:00+08:00'
+                  purpose: 项目小组讨论
+                  attendees: 4
+                  status: cancelled
+                  cancellationReason: USER_CANCELLED
+                  canCancel: false
+                  canEdit: false
+                  createdAt: '2026-12-11T09:10:00+08:00'
+                  updatedAt: '2026-12-11T09:20:00+08:00'
+                promotionPerformed: true
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/RetryExhausted'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /waitlists:
+    post:
+      tags: [waitlist]
+      operationId: joinWaitlist
+      summary: 加入已占用节次的候补
+      description: |
+        用户明确同意自动预约。检查当前占用、候补截止、开放情况、人数与候补配额，检查该用户同节次预约。
+        时段变为空闲时返回 SLOT_AVAILABLE，前端刷新后提供直接预约。
+        该用户可排同节次不同房间，取得预约后统一撤销其他候补。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      requestBody:
+        $ref: '#/components/requestBodies/Application'
+      responses:
+        '201':
+          description: 入队成功。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WaitlistEntry'}
+              example:
+                id: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
+                userId: '22222222-2222-4222-8222-222222222222'
+                ownerDisplayName: 同学B
+                roomId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+                roomName: 研讨室A
+                date: '2026-12-14'
+                slotIndex: 4
+                startsAt: '2026-12-14T14:00:00+08:00'
+                endsAt: '2026-12-14T16:00:00+08:00'
+                waitlistClosesAt: '2026-12-14T13:30:00+08:00'
+                purpose: 小组研讨
+                attendees: 3
+                status: waiting
+                reason: null
+                position: 1
+                promotedReservationId: null
+                canLeave: true
+                createdAt: '2026-12-11T09:15:00+08:00'
+                updatedAt: '2026-12-11T09:15:00+08:00'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/RetryExhausted'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /waitlists/{waitlistId}:
+    parameters:
+      - $ref: '#/components/parameters/WaitlistId'
+    delete:
+      tags: [waitlist]
+      operationId: leaveWaitlist
+      summary: 退出本人候补
+      description: 有效 waiting 转为 cancelled，原因 USER_CANCELLED。重复退出或已结束时返回已有有效状态；已取得的预约通过预约接口取消。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      responses:
+        '200':
+          description: 候补最终状态。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WaitlistEntry'}
+              example:
+                id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
+                userId: "22222222-2222-4222-8222-222222222222"
+                ownerDisplayName: "同学B"
+                roomId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+                roomName: "研讨室A"
+                date: "2026-12-14"
+                slotIndex: 4
+                startsAt: "2026-12-14T14:00:00+08:00"
+                endsAt: "2026-12-14T16:00:00+08:00"
+                waitlistClosesAt: "2026-12-14T13:30:00+08:00"
+                purpose: "小组研讨"
+                attendees: 3
+                status: "cancelled"
+                reason: "USER_CANCELLED"
+                position: null
+                promotedReservationId: null
+                canLeave: false
+                createdAt: "2026-12-11T09:15:00+08:00"
+                updatedAt: "2026-12-11T09:18:00+08:00"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/RetryExhausted'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /notifications:
+    get:
+      tags: [notifications]
+      operationId: listNotifications
+      summary: 分页查询本人通知
+      description: 按 createdAt、id 倒序，unreadOnly 为 true 时仅返回未读通知。
+      parameters:
+        - name: unreadOnly
+          in: query
+          schema: {type: boolean, default: false}
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: 通知列表。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/NotificationPage'}
+              example: {items: [], page: 1, pageSize: 20, total: 0}
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /notifications/{notificationId}:
+    parameters:
+      - $ref: '#/components/parameters/NotificationId'
+    patch:
+      tags: [notifications]
+      operationId: markNotificationRead
+      summary: 标记本人通知为已读
+      description: 重复标记保持原 readAt，前端刷新个人快照。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [read]
+              properties:
+                read: {type: boolean, enum: [true]}
+            example: {read: true}
+      responses:
+        '200':
+          description: 已读通知。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Notification'}
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /admin/rooms:
+    get:
+      tags: [admin]
+      operationId: listAdminRooms
+      summary: 管理员分页查询房间
+      description: 使用管理员身份，列表资料与普通查询结构一致。
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          $ref: '#/components/responses/RoomPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    post:
+      tags: [admin]
+      operationId: createRoom
+      summary: 管理员创建房间
+      description: 新房间的每周开放规律为空，由开放变更接口配置后可供预约。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoomInput'}
+            example: {name: 研讨室A, location: 图书馆二层, capacity: 6, description: 配有白板}
+      responses:
+        '201':
+          $ref: '#/components/responses/Room'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /admin/rooms/{roomId}:
+    parameters:
+      - $ref: '#/components/parameters/RoomId'
+    patch:
+      tags: [admin]
+      operationId: updateRoom
+      summary: 管理员更新房间资料
+      description: 降低容量时检查未来有效预约和有效候补，受影响申请人数超出时返回 ROOM_CAPACITY_CONFLICT。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoomUpdate'}
+            example: {description: 配有白板与显示屏}
+      responses:
+        '200':
+          $ref: '#/components/responses/Room'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/RetryExhausted'
+        '500':
+          $ref: '#/components/responses/InternalError'
+    delete:
+      tags: [admin]
+      operationId: deleteRoom
+      summary: 管理员删除尚未关联历史的房间
+      description: 关联预约、候补或封闭历史时返回 ROOM_HAS_HISTORY；允许删除时同步移除其每周开放配置。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      responses:
+        '204':
+          description: 房间已删除。
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/RetryExhausted'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /admin/rooms/{roomId}/weekly-openings:
+    parameters:
+      - $ref: '#/components/parameters/RoomId'
+    get:
+      tags: [admin]
+      operationId: getWeeklyOpenings
+      summary: 管理员读取每周开放规律
+      responses:
+        '200':
+          description: 完整七日规律，修改通过开放变更的预览与提交接口完成。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WeeklyOpenings'}
+              example:
+                roomId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+                availabilityRevision: 1
+                days:
+                  - {weekday: 1, slotIndexes: [1, 2, 3, 4, 5, 6]}
+                  - {weekday: 2, slotIndexes: [1, 2, 3, 4, 5, 6]}
+                  - {weekday: 3, slotIndexes: [1, 2, 3, 4, 5, 6]}
+                  - {weekday: 4, slotIndexes: [1, 2, 3, 4, 5, 6]}
+                  - {weekday: 5, slotIndexes: [1, 2, 3, 4, 5, 6]}
+                  - {weekday: 6, slotIndexes: []}
+                  - {weekday: 7, slotIndexes: []}
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /admin/rooms/{roomId}/closures:
+    parameters:
+      - $ref: '#/components/parameters/RoomId'
+    get:
+      tags: [admin]
+      operationId: listClosures
+      summary: 管理员分页查询临时封闭
+      description: 按 date、id 倒序，包含 active 和 released 历史；创建和解除通过开放变更的预览与提交接口完成。
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: 封闭列表。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ClosurePage'}
+              example: {items: [], page: 1, pageSize: 20, total: 0}
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /admin/rooms/{roomId}/availability-changes/preview:
+    parameters:
+      - $ref: '#/components/parameters/RoomId'
+    post:
+      tags: [admin]
+      operationId: previewAvailabilityChange
+      summary: 预览开放规律或临时封闭变更
+      description: |
+        只读计算影响，返回未来尚未开始的受影响申请与签名令牌，令牌有效期 10 分钟。
+        规律调整导致时间关闭或临时封闭时，预览关联预约和有效候补。解除封闭按每周规律恢复开放。
+        新建封闭的选定节次均在未来，日期限今天至未来第 6 天。相同房间日期节次重复有效封闭返回 CLOSURE_CONFLICT。
+        解除将封闭标记为 released 并保留历史，已解除的封闭再次变更返回 CLOSURE_CONFLICT。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      requestBody:
+        $ref: '#/components/requestBodies/AvailabilityChange'
+      responses:
+        '200':
+          description: 预览清单，供管理员确认；本次调用保持业务数据原样。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AvailabilityPreview'}
+              examples:
+                empty:
+                  value:
+                    roomId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+                    availabilityRevision: 1
+                    previewToken: demo-signed-preview-token-00000001
+                    expiresAt: '2026-12-11T09:30:00+08:00'
+                    affectedReservations: []
+                    affectedWaitlists: []
+                affectsAAndB:
+                  value:
+                    roomId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+                    availabilityRevision: 1
+                    previewToken: demo-signed-preview-token-00000001
+                    expiresAt: '2026-12-11T09:30:00+08:00'
+                    affectedReservations:
+                      - id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+                        userId: "11111111-1111-4111-8111-111111111111"
+                        ownerDisplayName: "同学A"
+                        roomId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+                        roomName: "研讨室A"
+                        date: "2026-12-14"
+                        slotIndex: 4
+                        startsAt: "2026-12-14T14:00:00+08:00"
+                        endsAt: "2026-12-14T16:00:00+08:00"
+                        purpose: "项目小组讨论"
+                        attendees: 4
+                        status: "confirmed"
+                        cancellationReason: null
+                        canCancel: false
+                        canEdit: false
+                        createdAt: "2026-12-11T09:10:00+08:00"
+                        updatedAt: "2026-12-11T09:10:00+08:00"
+                    affectedWaitlists:
+                      - id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
+                        userId: "22222222-2222-4222-8222-222222222222"
+                        ownerDisplayName: "同学B"
+                        roomId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+                        roomName: "研讨室A"
+                        date: "2026-12-14"
+                        slotIndex: 4
+                        startsAt: "2026-12-14T14:00:00+08:00"
+                        endsAt: "2026-12-14T16:00:00+08:00"
+                        waitlistClosesAt: "2026-12-14T13:30:00+08:00"
+                        purpose: "小组研讨"
+                        attendees: 3
+                        status: "waiting"
+                        reason: null
+                        position: 1
+                        promotedReservationId: null
+                        canLeave: false
+                        createdAt: "2026-12-11T09:15:00+08:00"
+                        updatedAt: "2026-12-11T09:15:00+08:00"
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+  /admin/rooms/{roomId}/availability-changes:
+    parameters:
+      - $ref: '#/components/parameters/RoomId'
+    post:
+      tags: [admin]
+      operationId: commitAvailabilityChange
+      summary: 确认并提交开放变更
+      description: |
+        携带原变更和预览令牌。事务内重算影响并核对令牌，过期或相关状态变化返回 PREVIEW_STALE。
+        配置变更、受影响预约取消、候补结束及原因通知原子提交。每周规律取消原因 WEEKLY_RULE_CHANGED，封闭取消原因 ROOM_CLOSED。
+        提交后 availabilityRevision 递增，重复使用旧预览返回 PREVIEW_STALE；前端重新读取配置及个人快照。
+      security:
+        - sessionCookie: []
+          csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AvailabilityCommit'}
+            example:
+              change:
+                kind: closure_create
+                date: '2026-12-14'
+                slotIndexes: [4]
+                reason: 设备维护
+              previewToken: demo-signed-preview-token-00000001
+      responses:
+        '200':
+          description: 变更提交结果。
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AvailabilityResult'}
+              example:
+                roomId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+                availabilityRevision: 2
+                closureId: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'
+                cancelledReservationCount: 0
+                endedWaitlistCount: 0
+                notificationCount: 0
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/RetryExhausted'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: room_session
+      description: 浏览器自动携带的 HttpOnly 会话 Cookie，服务端验证其会话与有效期。
+    csrfToken:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+      description: 从会话接口或登录响应取得；写请求携带当前会话令牌，服务端另核对来源。
+
+  headers:
+    SessionCookie:
+      description: room_session 会话 Cookie；HttpOnly、SameSite=Lax、Path=/、8 小时有效，HTTPS 环境设置 Secure。
+      schema: {type: string}
+      example: room_session=demo-signed-session; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800
+    ETag:
+      description: 对应当前用户与查询表示的不透明标签；前端原样用于 If-None-Match。
+      schema: {type: string}
+      example: '"demo-representation-a1"'
+    PrivateCache:
+      description: 用户私有响应，每次使用前重新验证。
+      schema: {type: string, enum: ['private, no-cache']}
+    VaryCookie:
+      description: 按 Cookie 区分表示。
+      schema: {type: string, enum: [Cookie]}
+
+  parameters:
+    RoomId:
+      name: roomId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+      example: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+    ReservationId:
+      name: reservationId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+      example: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+    WaitlistId:
+      name: waitlistId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+      example: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
+    NotificationId:
+      name: notificationId
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+      example: 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'
+    Date:
+      name: date
+      in: query
+      required: true
+      description: Asia/Shanghai 业务日期，范围为当地今天起的 7 个日期。
+      schema: {type: string, format: date}
+      example: '2026-12-14'
+    MinCapacity:
+      name: minCapacity
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 100}
+      description: 房间容量下限。
+    Page:
+      name: page
+      in: query
+      schema: {type: integer, minimum: 1, default: 1}
+    PageSize:
+      name: pageSize
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 50, default: 20}
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      description: 上次同用户同 URL 响应的 ETag；首次请求省略。
+      schema: {type: string}
+      example: '"demo-representation-a1"'
+
+  requestBodies:
+    Application:
+      required: true
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApplicationInput'}
+          example:
+            roomId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+            date: '2026-12-14'
+            slotIndex: 4
+            purpose: 项目小组讨论
+            attendees: 4
+    AvailabilityChange:
+      required: true
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/AvailabilityChange'}
+          examples:
+            closeOneSlot:
+              value:
+                kind: closure_create
+                date: '2026-12-14'
+                slotIndexes: [4]
+                reason: 设备维护
+            changeWeekly:
+              value:
+                kind: weekly
+                days:
+                  - {weekday: 1, slotIndexes: [1, 2, 3, 5, 6]}
+                  - {weekday: 2, slotIndexes: [1, 2, 3, 4, 5, 6]}
+                  - {weekday: 3, slotIndexes: [1, 2, 3, 4, 5, 6]}
+                  - {weekday: 4, slotIndexes: [1, 2, 3, 4, 5, 6]}
+                  - {weekday: 5, slotIndexes: [1, 2, 3, 4, 5, 6]}
+                  - {weekday: 6, slotIndexes: []}
+                  - {weekday: 7, slotIndexes: []}
+            reopen:
+              value:
+                kind: closure_delete
+                closureId: 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'
+
+  responses:
+    NotModified:
+      description: 会话验证通过且表示相同；正文为空，前端继续使用该用户及 URL 的已有正文。
+      headers:
+        ETag: {$ref: '#/components/headers/ETag'}
+        Cache-Control: {$ref: '#/components/headers/PrivateCache'}
+        Vary: {$ref: '#/components/headers/VaryCookie'}
+    Room:
+      description: 房间资料。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Room'}
+          example:
+            id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+            name: 研讨室A
+            location: 图书馆二层
+            capacity: 6
+            description: 配有白板
+    RoomPage:
+      description: 房间列表，按 id 稳定排序。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/RoomPage'}
+          example:
+            items:
+              - id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+                name: 研讨室A
+                location: 图书馆二层
+                capacity: 6
+                description: 配有白板
+            page: 1
+            pageSize: 20
+            total: 1
+    Reservation:
+      description: 当前用户预约的有效表示。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Reservation'}
+    BadRequest:
+      description: VALIDATION_ERROR，前端展示 message 并保留表单。日期窗口或参数格式校验失败使用此响应。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {code: VALIDATION_ERROR, message: 请检查日期和节次参数}
+    Unauthorized:
+      description: AUTH_REQUIRED，前端清理身份与快照，返回登录页并重新获取匿名会话。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {code: AUTH_REQUIRED, message: 请登录后继续操作}
+    Forbidden:
+      description: |
+        FORBIDDEN 表示权限受限，前端结束本次操作；CSRF_INVALID 表示令牌或来源校验失败。
+        CSRF_INVALID 时重新获取会话和令牌，写操作由用户再次确认提交。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          examples:
+            ownership:
+              value: {code: FORBIDDEN, message: 请使用本人申请的操作入口}
+            csrf:
+              value: {code: CSRF_INVALID, message: 请刷新登录状态后重试}
+    NotFound:
+      description: NOT_FOUND，前端提示记录已变化并刷新列表。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {code: NOT_FOUND, message: 请刷新列表后选择有效记录}
+    Conflict:
+      description: |
+        409 业务冲突按 code 处理。
+        SLOT_TAKEN：刷新日程，提供候补入口；SLOT_AVAILABLE：刷新后提供直接预约。
+        USER_TIME_CONFLICT、USER_QUOTA_REACHED、WAITLIST_QUOTA_REACHED：提示规则并刷新个人状态。
+        ALREADY_WAITLISTED、ALREADY_RESERVED：刷新个人记录，展示已有申请。
+        ROOM_CLOSED、SLOT_STARTED、WAITLIST_CLOSED、RESERVATION_STATE_CONFLICT：刷新状态及操作入口。
+        PREVIEW_STALE：重新生成影响预览并请管理员确认。
+        ROOM_CAPACITY_CONFLICT、ROOM_HAS_HISTORY、CLOSURE_CONFLICT：提示管理员处理相关数据后继续。
+        USERNAME_TAKEN：保留注册表单并提示更换账号。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          examples:
+            occupied:
+              value: {code: SLOT_TAKEN, message: 该时段已被预约，可以加入候补}
+            available:
+              value: {code: SLOT_AVAILABLE, message: 该时段已有空位，请直接预约}
+            sameTime:
+              value: {code: USER_TIME_CONFLICT, message: 请先处理本人同时段的预约}
+            quota:
+              value: {code: USER_QUOTA_REACHED, message: 未来有效预约已达到3个}
+            waitlistQuota:
+              value: {code: WAITLIST_QUOTA_REACHED, message: 有效候补已达到5个}
+            stalePreview:
+              value: {code: PREVIEW_STALE, message: 影响清单已变化，请重新预览确认}
+    TooManyRequests:
+      description: RATE_LIMITED，前端按 Retry-After 等待后再提供提交入口。
+      headers:
+        Retry-After:
+          description: 建议等待秒数。
+          schema: {type: integer, minimum: 1}
+          example: 60
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {code: RATE_LIMITED, message: 操作频率较高，请稍后再试}
+    RetryExhausted:
+      description: TRANSACTION_RETRY_EXHAUSTED，前端先刷新状态，再让用户决定是否重新提交。
+      headers:
+        Retry-After:
+          description: 建议等待秒数。
+          schema: {type: integer, enum: [1]}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {code: TRANSACTION_RETRY_EXHAUSTED, message: 当前请求竞争较多，请刷新状态后重试}
+    InternalError:
+      description: INTERNAL_ERROR，前端保留输入并提示稍后重试，内部异常写入服务端日志。
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {code: INTERNAL_ERROR, message: 服务处理遇到问题，请稍后重试}
+
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum:
+            - VALIDATION_ERROR
+            - AUTH_REQUIRED
+            - INVALID_CREDENTIALS
+            - FORBIDDEN
+            - CSRF_INVALID
+            - NOT_FOUND
+            - USERNAME_TAKEN
+            - SLOT_TAKEN
+            - SLOT_AVAILABLE
+            - USER_TIME_CONFLICT
+            - USER_QUOTA_REACHED
+            - WAITLIST_QUOTA_REACHED
+            - ALREADY_WAITLISTED
+            - ALREADY_RESERVED
+            - ROOM_CLOSED
+            - SLOT_STARTED
+            - WAITLIST_CLOSED
+            - RESERVATION_STATE_CONFLICT
+            - PREVIEW_STALE
+            - ROOM_CAPACITY_CONFLICT
+            - ROOM_HAS_HISTORY
+            - CLOSURE_CONFLICT
+            - RATE_LIMITED
+            - TRANSACTION_RETRY_EXHAUSTED
+            - INTERNAL_ERROR
+        message:
+          type: string
+          minLength: 1
+          maxLength: 300
+
+    Config:
+      type: object
+      additionalProperties: false
+      required: [timezone, serverTime, bookingWindowDays, maxFutureReservations, maxActiveWaitlists, waitlistCutoffMinutes, pollIntervalSeconds, slots]
+      properties:
+        timezone: {type: string, enum: [Asia/Shanghai]}
+        serverTime: {type: string, format: date-time}
+        bookingWindowDays: {type: integer, enum: [7]}
+        maxFutureReservations: {type: integer, enum: [3]}
+        maxActiveWaitlists: {type: integer, enum: [5]}
+        waitlistCutoffMinutes: {type: integer, enum: [30]}
+        pollIntervalSeconds: {type: integer, enum: [3]}
+        slots:
+          type: array
+          minItems: 6
+          maxItems: 6
+          items: {$ref: '#/components/schemas/SlotDefinition'}
+
+    SlotDefinition:
+      type: object
+      additionalProperties: false
+      required: [slotIndex, startTime, endTime]
+      properties:
+        slotIndex: {type: integer, minimum: 1, maximum: 6}
+        startTime: {type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'}
+        endTime: {type: string, pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'}
+
+    User:
+      type: object
+      additionalProperties: false
+      required: [id, username, displayName, role]
+      properties:
+        id: {type: string, format: uuid}
+        username: {type: string, pattern: '^[a-z][a-z0-9_]{2,31}$'}
+        displayName: {type: string, minLength: 1, maxLength: 40}
+        role: {type: string, enum: [user, admin]}
+
+    Session:
+      type: object
+      additionalProperties: false
+      required: [user, csrfToken, expiresAt]
+      properties:
+        user:
+          type: object
+          nullable: true
+          additionalProperties: false
+          required: [id, username, displayName, role]
+          properties:
+            id: {type: string, format: uuid}
+            username: {type: string, pattern: '^[a-z][a-z0-9_]{2,31}$'}
+            displayName: {type: string, minLength: 1, maxLength: 40}
+            role: {type: string, enum: [user, admin]}
+        csrfToken: {type: string, minLength: 32, maxLength: 128}
+        expiresAt: {type: string, format: date-time}
+
+    RegisterInput:
+      type: object
+      additionalProperties: false
+      required: [username, displayName, password]
+      properties:
+        username: {type: string, pattern: '^[a-z][a-z0-9_]{2,31}$'}
+        displayName: {type: string, minLength: 1, maxLength: 40}
+        password: {type: string, minLength: 12, maxLength: 128, writeOnly: true}
+
+    LoginInput:
+      type: object
+      additionalProperties: false
+      required: [username, password]
+      properties:
+        username: {type: string, minLength: 1, maxLength: 32}
+        password: {type: string, minLength: 1, maxLength: 128, writeOnly: true}
+
+    RoomInput:
+      type: object
+      additionalProperties: false
+      required: [name, location, capacity, description]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 80}
+        location: {type: string, minLength: 1, maxLength: 120}
+        capacity: {type: integer, minimum: 1, maximum: 100}
+        description: {type: string, maxLength: 1000}
+
+    RoomUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name: {type: string, minLength: 1, maxLength: 80}
+        location: {type: string, minLength: 1, maxLength: 120}
+        capacity: {type: integer, minimum: 1, maximum: 100}
+        description: {type: string, maxLength: 1000}
+
+    Room:
+      type: object
+      additionalProperties: false
+      required: [id, name, location, capacity, description]
+      properties:
+        id: {type: string, format: uuid}
+        name: {type: string, minLength: 1, maxLength: 80}
+        location: {type: string, minLength: 1, maxLength: 120}
+        capacity: {type: integer, minimum: 1, maximum: 100}
+        description: {type: string, maxLength: 1000}
+
+    RoomPage:
+      type: object
+      additionalProperties: false
+      required: [items, page, pageSize, total]
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items: {$ref: '#/components/schemas/Room'}
+        page: {type: integer, minimum: 1}
+        pageSize: {type: integer, minimum: 1, maximum: 50}
+        total: {type: integer, minimum: 0}
+
+    ScheduleCell:
+      type: object
+      additionalProperties: false
+      required: [slotIndex, startsAt, endsAt, waitlistClosesAt, state, closedReason, waitlistCount, myReservationId, myWaitlistId, canReserve, reserveBlockCode, canJoinWaitlist, waitlistBlockCode]
+      properties:
+        slotIndex: {type: integer, minimum: 1, maximum: 6}
+        startsAt: {type: string, format: date-time}
+        endsAt: {type: string, format: date-time}
+        waitlistClosesAt: {type: string, format: date-time}
+        state:
+          type: string
+          enum: [available, occupied, closed, elapsed]
+          description: elapsed 表示开始时间已到，closed 表示开放规律或临时封闭限制。
+        closedReason: {type: string, nullable: true, maxLength: 200}
+        waitlistCount: {type: integer, minimum: 0}
+        myReservationId: {type: string, format: uuid, nullable: true}
+        myWaitlistId: {type: string, format: uuid, nullable: true}
+        canReserve: {type: boolean}
+        reserveBlockCode:
+          type: string
+          nullable: true
+          enum: [SLOT_TAKEN, ROOM_CLOSED, SLOT_STARTED, USER_TIME_CONFLICT, USER_QUOTA_REACHED, ALREADY_RESERVED, null]
+        canJoinWaitlist: {type: boolean}
+        waitlistBlockCode:
+          type: string
+          nullable: true
+          enum: [SLOT_AVAILABLE, ROOM_CLOSED, SLOT_STARTED, WAITLIST_CLOSED, USER_TIME_CONFLICT, WAITLIST_QUOTA_REACHED, ALREADY_WAITLISTED, ALREADY_RESERVED, null]
+
+    ScheduleRoom:
+      type: object
+      additionalProperties: false
+      required: [room, cells]
+      properties:
+        room: {$ref: '#/components/schemas/Room'}
+        cells:
+          type: array
+          minItems: 6
+          maxItems: 6
+          description: 按 slotIndex 升序，始终返回全局六个节次。
+          items: {$ref: '#/components/schemas/ScheduleCell'}
+
+    SchedulePage:
+      type: object
+      additionalProperties: false
+      required: [date, timezone, items, page, pageSize, total]
+      properties:
+        date: {type: string, format: date}
+        timezone: {type: string, enum: [Asia/Shanghai]}
+        items:
+          type: array
+          maxItems: 50
+          items: {$ref: '#/components/schemas/ScheduleRoom'}
+        page: {type: integer, minimum: 1}
+        pageSize: {type: integer, minimum: 1, maximum: 50}
+        total: {type: integer, minimum: 0}
+
+    ApplicationInput:
+      type: object
+      additionalProperties: false
+      required: [roomId, date, slotIndex, purpose, attendees]
+      properties:
+        roomId: {type: string, format: uuid}
+        date: {type: string, format: date}
+        slotIndex: {type: integer, minimum: 1, maximum: 6}
+        purpose: {type: string, minLength: 1, maxLength: 200}
+        attendees: {type: integer, minimum: 1, maximum: 100}
+
+    ReservationUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        purpose: {type: string, minLength: 1, maxLength: 200}
+        attendees: {type: integer, minimum: 1, maximum: 100}
+
+    Reservation:
+      type: object
+      additionalProperties: false
+      required: [id, userId, ownerDisplayName, roomId, roomName, date, slotIndex, startsAt, endsAt, purpose, attendees, status, cancellationReason, canCancel, canEdit, createdAt, updatedAt]
+      properties:
+        id: {type: string, format: uuid}
+        userId: {type: string, format: uuid}
+        ownerDisplayName: {type: string, minLength: 1, maxLength: 40}
+        roomId: {type: string, format: uuid}
+        roomName: {type: string, minLength: 1, maxLength: 80}
+        date: {type: string, format: date}
+        slotIndex: {type: integer, minimum: 1, maximum: 6}
+        startsAt: {type: string, format: date-time}
+        endsAt: {type: string, format: date-time}
+        purpose: {type: string, minLength: 1, maxLength: 200}
+        attendees: {type: integer, minimum: 1, maximum: 100}
+        status:
+          type: string
+          enum: [confirmed, cancelled, completed]
+          description: completed 为 confirmed 在 endsAt 已到时的只读投影。
+        cancellationReason:
+          type: string
+          nullable: true
+          enum: [USER_CANCELLED, WEEKLY_RULE_CHANGED, ROOM_CLOSED, null]
+        canCancel: {type: boolean}
+        canEdit: {type: boolean}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+      example:
+        id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+        userId: "11111111-1111-4111-8111-111111111111"
+        ownerDisplayName: "同学A"
+        roomId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+        roomName: "研讨室A"
+        date: "2026-12-14"
+        slotIndex: 4
+        startsAt: "2026-12-14T14:00:00+08:00"
+        endsAt: "2026-12-14T16:00:00+08:00"
+        purpose: "项目小组讨论"
+        attendees: 4
+        status: "confirmed"
+        cancellationReason: null
+        canCancel: true
+        canEdit: true
+        createdAt: "2026-12-11T09:10:00+08:00"
+        updatedAt: "2026-12-11T09:10:00+08:00"
+
+    WaitlistEntry:
+      type: object
+      additionalProperties: false
+      required: [id, userId, ownerDisplayName, roomId, roomName, date, slotIndex, startsAt, endsAt, waitlistClosesAt, purpose, attendees, status, reason, position, promotedReservationId, canLeave, createdAt, updatedAt]
+      properties:
+        id: {type: string, format: uuid}
+        userId: {type: string, format: uuid}
+        ownerDisplayName: {type: string, minLength: 1, maxLength: 40}
+        roomId: {type: string, format: uuid}
+        roomName: {type: string, minLength: 1, maxLength: 80}
+        date: {type: string, format: date}
+        slotIndex: {type: integer, minimum: 1, maximum: 6}
+        startsAt: {type: string, format: date-time}
+        endsAt: {type: string, format: date-time}
+        waitlistClosesAt: {type: string, format: date-time}
+        purpose: {type: string, minLength: 1, maxLength: 200}
+        attendees: {type: integer, minimum: 1, maximum: 100}
+        status:
+          type: string
+          enum: [waiting, promoted, cancelled, expired, ineligible]
+          description: 截止已到且存储为 waiting 的记录投影为 expired。
+        reason:
+          type: string
+          nullable: true
+          enum: [USER_CANCELLED, OTHER_ROOM_RESERVED, WAITLIST_CLOSED, USER_QUOTA_REACHED, USER_TIME_CONFLICT, CAPACITY_CHANGED, ROOM_CLOSED, WEEKLY_RULE_CHANGED, null]
+        position:
+          type: integer
+          minimum: 1
+          nullable: true
+          description: 有效 waiting 的当前名次，其余状态为 null。
+        promotedReservationId: {type: string, format: uuid, nullable: true}
+        canLeave: {type: boolean}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+      example:
+        id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
+        userId: "22222222-2222-4222-8222-222222222222"
+        ownerDisplayName: "同学B"
+        roomId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+        roomName: "研讨室A"
+        date: "2026-12-14"
+        slotIndex: 4
+        startsAt: "2026-12-14T14:00:00+08:00"
+        endsAt: "2026-12-14T16:00:00+08:00"
+        waitlistClosesAt: "2026-12-14T13:30:00+08:00"
+        purpose: "小组研讨"
+        attendees: 3
+        status: "waiting"
+        reason: null
+        position: 1
+        promotedReservationId: null
+        canLeave: true
+        createdAt: "2026-12-11T09:15:00+08:00"
+        updatedAt: "2026-12-11T09:15:00+08:00"
+
+    Notification:
+      type: object
+      additionalProperties: false
+      required: [id, type, message, reservationId, waitlistId, readAt, createdAt]
+      properties:
+        id: {type: string, format: uuid}
+        type:
+          type: string
+          enum: [WAITLIST_PROMOTED, WAITLIST_ENDED, RESERVATION_CANCELLED]
+        message: {type: string, minLength: 1, maxLength: 300}
+        reservationId: {type: string, format: uuid, nullable: true}
+        waitlistId: {type: string, format: uuid, nullable: true}
+        readAt: {type: string, format: date-time, nullable: true}
+        createdAt: {type: string, format: date-time}
+      example:
+        id: 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee'
+        type: WAITLIST_PROMOTED
+        message: 您已递补取得研讨室A的预约，请查看预约详情
+        reservationId: 'ffffffff-ffff-4fff-8fff-ffffffffffff'
+        waitlistId: 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'
+        readAt: null
+        createdAt: '2026-12-11T09:20:00+08:00'
+
+    MyState:
+      type: object
+      additionalProperties: false
+      required: [reservations, waitlists, notifications, unreadNotificationCount, futureReservationCount, activeWaitlistCount]
+      properties:
+        reservations:
+          type: array
+          maxItems: 4
+          description: 未来上限 3 份，加上至多 1 份正在使用的预约。
+          items: {$ref: '#/components/schemas/Reservation'}
+        waitlists:
+          type: array
+          maxItems: 5
+          items: {$ref: '#/components/schemas/WaitlistEntry'}
+        notifications:
+          type: array
+          maxItems: 20
+          items: {$ref: '#/components/schemas/Notification'}
+        unreadNotificationCount: {type: integer, minimum: 0}
+        futureReservationCount: {type: integer, minimum: 0, maximum: 3}
+        activeWaitlistCount: {type: integer, minimum: 0, maximum: 5}
+
+    CreateReservationResult:
+      type: object
+      additionalProperties: false
+      required: [reservation, cancelledWaitlistIds]
+      properties:
+        reservation: {$ref: '#/components/schemas/Reservation'}
+        cancelledWaitlistIds:
+          type: array
+          maxItems: 5
+          items: {type: string, format: uuid}
+
+    CancelReservationResult:
+      type: object
+      additionalProperties: false
+      required: [reservation, promotionPerformed]
+      properties:
+        reservation: {$ref: '#/components/schemas/Reservation'}
+        promotionPerformed: {type: boolean}
+
+    ReservationPage:
+      type: object
+      additionalProperties: false
+      required: [items, page, pageSize, total]
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items: {$ref: '#/components/schemas/Reservation'}
+        page: {type: integer, minimum: 1}
+        pageSize: {type: integer, minimum: 1, maximum: 50}
+        total: {type: integer, minimum: 0}
+
+    WaitlistPage:
+      type: object
+      additionalProperties: false
+      required: [items, page, pageSize, total]
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items: {$ref: '#/components/schemas/WaitlistEntry'}
+        page: {type: integer, minimum: 1}
+        pageSize: {type: integer, minimum: 1, maximum: 50}
+        total: {type: integer, minimum: 0}
+
+    NotificationPage:
+      type: object
+      additionalProperties: false
+      required: [items, page, pageSize, total]
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items: {$ref: '#/components/schemas/Notification'}
+        page: {type: integer, minimum: 1}
+        pageSize: {type: integer, minimum: 1, maximum: 50}
+        total: {type: integer, minimum: 0}
+
+    WeeklyDay:
+      type: object
+      additionalProperties: false
+      required: [weekday, slotIndexes]
+      properties:
+        weekday: {type: integer, minimum: 1, maximum: 7, description: '周一为1，周日为7。'}
+        slotIndexes:
+          type: array
+          maxItems: 6
+          uniqueItems: true
+          items: {type: integer, minimum: 1, maximum: 6}
+
+    WeeklyOpenings:
+      type: object
+      additionalProperties: false
+      required: [roomId, availabilityRevision, days]
+      properties:
+        roomId: {type: string, format: uuid}
+        availabilityRevision: {type: integer, minimum: 1}
+        days:
+          type: array
+          minItems: 7
+          maxItems: 7
+          description: 完整七日，weekday 各出现一次，按 weekday 升序。
+          items: {$ref: '#/components/schemas/WeeklyDay'}
+
+    WeeklyChange:
+      type: object
+      additionalProperties: false
+      required: [kind, days]
+      properties:
+        kind: {type: string, enum: [weekly]}
+        days:
+          type: array
+          minItems: 7
+          maxItems: 7
+          description: 完整替换每周规律，weekday 各出现一次。
+          items: {$ref: '#/components/schemas/WeeklyDay'}
+
+    CreateClosureChange:
+      type: object
+      additionalProperties: false
+      required: [kind, date, slotIndexes, reason]
+      properties:
+        kind: {type: string, enum: [closure_create]}
+        date: {type: string, format: date}
+        slotIndexes:
+          type: array
+          minItems: 1
+          maxItems: 6
+          uniqueItems: true
+          items: {type: integer, minimum: 1, maximum: 6}
+        reason: {type: string, minLength: 1, maxLength: 200}
+
+    DeleteClosureChange:
+      type: object
+      additionalProperties: false
+      required: [kind, closureId]
+      properties:
+        kind: {type: string, enum: [closure_delete]}
+        closureId: {type: string, format: uuid}
+
+    AvailabilityChange:
+      oneOf:
+        - $ref: '#/components/schemas/WeeklyChange'
+        - $ref: '#/components/schemas/CreateClosureChange'
+        - $ref: '#/components/schemas/DeleteClosureChange'
+      discriminator:
+        propertyName: kind
+        mapping:
+          weekly: '#/components/schemas/WeeklyChange'
+          closure_create: '#/components/schemas/CreateClosureChange'
+          closure_delete: '#/components/schemas/DeleteClosureChange'
+
+    AvailabilityPreview:
+      type: object
+      additionalProperties: false
+      required: [roomId, availabilityRevision, previewToken, expiresAt, affectedReservations, affectedWaitlists]
+      properties:
+        roomId: {type: string, format: uuid}
+        availabilityRevision: {type: integer, minimum: 1}
+        previewToken: {type: string, minLength: 32, maxLength: 4096}
+        expiresAt: {type: string, format: date-time}
+        affectedReservations:
+          type: array
+          items: {$ref: '#/components/schemas/Reservation'}
+        affectedWaitlists:
+          type: array
+          items: {$ref: '#/components/schemas/WaitlistEntry'}
+
+    AvailabilityCommit:
+      type: object
+      additionalProperties: false
+      required: [change, previewToken]
+      properties:
+        change: {$ref: '#/components/schemas/AvailabilityChange'}
+        previewToken: {type: string, minLength: 32, maxLength: 4096}
+
+    AvailabilityResult:
+      type: object
+      additionalProperties: false
+      required: [roomId, availabilityRevision, closureId, cancelledReservationCount, endedWaitlistCount, notificationCount]
+      properties:
+        roomId: {type: string, format: uuid}
+        availabilityRevision: {type: integer, minimum: 1}
+        closureId:
+          type: string
+          format: uuid
+          nullable: true
+          description: 创建或解除封闭时返回对应标识，每周规律变更为 null。
+        cancelledReservationCount: {type: integer, minimum: 0}
+        endedWaitlistCount: {type: integer, minimum: 0}
+        notificationCount: {type: integer, minimum: 0}
+
+    Closure:
+      type: object
+      additionalProperties: false
+      required: [id, roomId, date, slotIndexes, reason, status, releasedAt, createdAt]
+      properties:
+        id: {type: string, format: uuid}
+        roomId: {type: string, format: uuid}
+        date: {type: string, format: date}
+        slotIndexes:
+          type: array
+          minItems: 1
+          maxItems: 6
+          uniqueItems: true
+          items: {type: integer, minimum: 1, maximum: 6}
+        reason: {type: string, minLength: 1, maxLength: 200}
+        status: {type: string, enum: [active, released]}
+        releasedAt: {type: string, format: date-time, nullable: true}
+        createdAt: {type: string, format: date-time}
+
+    ClosurePage:
+      type: object
+      additionalProperties: false
+      required: [items, page, pageSize, total]
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items: {$ref: '#/components/schemas/Closure'}
+        page: {type: integer, minimum: 1}
+        pageSize: {type: integer, minimum: 1, maximum: 50}
+        total: {type: integer, minimum: 0}
