@@ -1,0 +1,70 @@
+{
+  "message": "v1基本实现",
+  "branch": "backend",
+  "baseCommit": "57b76479c7485c02cd07b31fb1b4c9bd88b18cc9",
+  "frameworkTestsPassed": 109,
+  "businessCasesPassed": 106,
+  "layers": {
+    "第一层": {
+      "testFile": "2026-12-13T04-01-16-368Z.json",
+      "passed": 31
+    },
+    "第二层": {
+      "testFile": "2026-12-13T04-01-31-501Z.json",
+      "passed": 37
+    },
+    "第三层": {
+      "testFile": "2026-12-13T04-01-56-797Z.json",
+      "passed": 38
+    }
+  },
+  "concurrentQuotaCohort": {
+    "scenario": "18 并发达到个人配额，5批每批6请求",
+    "requests": 30,
+    "success": 15,
+    "conflict": 0,
+    "exhausted": 15,
+    "other": 0,
+    "serializationAborts": 60,
+    "deadlocks": 0,
+    "retries": 45,
+    "p50Ms": 146.258,
+    "p95Ms": 183.303,
+    "maxMs": 183.399
+  },
+  "concurrentQueueCohort": {
+    "scenario": "34 并发入队后按服务器序号逐个递补",
+    "requests": 35,
+    "success": 35,
+    "conflict": 0,
+    "exhausted": 0,
+    "other": 0,
+    "serializationAborts": 0,
+    "deadlocks": 0,
+    "retries": 0,
+    "p50Ms": 163.999,
+    "p95Ms": 286.111,
+    "maxMs": 317.182
+  },
+  "realBrowserFile": "2026-12-13T04-00-28-870Z-integrated-browser.json",
+  "realBrowserPageErrors": 0,
+  "productionAudit": {
+    "backend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "frontend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "knownFrontendObservation": "409时关闭弹窗，用途草稿丢失；交由甲维护"
+}

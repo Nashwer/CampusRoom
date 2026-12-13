@@ -1,13 +1,11 @@
-# 数据库开发入口
+# 数据库结构与初始化
 
-计划使用 PostgreSQL。此目录暂未提供可执行的建表和初始化脚本，真实结构由后端负责人实现和验证。
+乙维护PostgreSQL数据库，唯一建表入口为schema.sql，初始化数据为seed.sql。从../backend执行npm run db:init，使用.env中的DATABASE_INIT_URL和DATABASE_APP_ROLE。初始化角色拥有数据库，应用角色通过明确授权访问业务表。
 
-- migrations/ 存放按顺序执行的结构变更，建议命名为 001_initial.sql、002_具体变更.sql。
-- seeds/ 存放固定节次、房间、开放规律和本地演示账号的初始化脚本。
-- 在后端中统一执行这些脚本，并在本文件补齐实际初始化、升级和验证命令。
+schema.sql包含10张表。users保存账号及Argon2id哈希，user_sessions保存会话。rooms及slot_definitions描述房间和固定节次，weekly_openings及closures、closure_slots计算开放状态。reservations与waitlist_entries保存申请生命周期，notifications与业务状态在同一事务中写入。
 
-数据表范围包括 users、rooms、slot_definitions、weekly_openings、closures、closure_slots、reservations、waitlist_entries、notifications、user_sessions，字段和约束依据 [设计文档](../docs/design.md) 实现。
+有效预约的部分唯一索引分别约束房间同节次和用户同节次。候补具有同用户同房间节次的waiting唯一约束，queue_order由数据库序列分配，用于递补排序。业务日期使用date，具体时间使用timestamptz，业务时区为Asia/Shanghai。
 
-预约状态使用 confirmed/cancelled 持久保存，结束后由接口投影 completed。候补的有效状态与截止时间共同决定排位和配额。部分唯一索引约束有效预约及 waiting 记录，事务重试覆盖整个业务操作。
+seed.sql提供六个固定节次和三间示例研讨室，并设置七日开放规律。账号通过注册入口创建，管理员通过后端受控脚本提升角色。重复初始化保留已有数据。
 
-业务时区为 Asia/Shanghai。日期为 date，具体时间为 timestamptz。初始化数据不包含真实账号、真实密码、个人资料或生产数据库导出。演示管理员由初始化脚本受控创建，密码只保存哈希。
+Windows准备脚本创建web06和独立web06_test。本机配置、数据文件及数据库备份应单独保管。初始化与权限验证命令见[后端说明](../backend/README.md)。

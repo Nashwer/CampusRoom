@@ -1,0 +1,111 @@
+{
+  "layer": "第三层",
+  "testFile": "2026-12-13T04-01-56-797Z.json",
+  "browserFile": "2026-12-12T16-05-52-853Z-browser.json",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "dependencyPath": "D:\\web06-runtime\\dependencies\\node_modules",
+    "version": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit",
+    "database": "web06_test"
+  },
+  "cases": 38,
+  "passed": 38,
+  "failed": 0,
+  "browserPassed": true,
+  "statusCounts": {
+    "200": 143,
+    "201": 42,
+    "204": 9,
+    "400": 17,
+    "401": 8,
+    "403": 13,
+    "404": 11,
+    "409": 53,
+    "500": 1
+  },
+  "browserResults": [
+    {
+      "scenario": "管理员预览封闭并提交，A预约取消且B候补结束，解除后开放恢复并保留历史",
+      "passed": true,
+      "affectedReservationCount": 1,
+      "affectedWaitlistCount": 1,
+      "notificationCount": 2,
+      "roomId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaac",
+      "date": "2026-12-14",
+      "slotIndex": 5
+    }
+  ],
+  "concurrency": [
+    {
+      "scenario": "32 临时封闭提交与新预约竞争，八批每批两请求",
+      "requests": 16,
+      "success": 8,
+      "conflict": 8,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 7,
+      "deadlocks": 0,
+      "retries": 7,
+      "p50Ms": 46.408,
+      "p95Ms": 100.533,
+      "maxMs": 100.533
+    },
+    {
+      "scenario": "33 每周规律提交与新预约竞争，八批每批两请求",
+      "requests": 16,
+      "success": 8,
+      "conflict": 8,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 8,
+      "deadlocks": 0,
+      "retries": 8,
+      "p50Ms": 35.822,
+      "p95Ms": 80.911,
+      "maxMs": 80.911
+    },
+    {
+      "scenario": "34 降低容量与新预约竞争，八批每批两请求",
+      "requests": 16,
+      "success": 8,
+      "conflict": 0,
+      "exhausted": 0,
+      "other": 8,
+      "serializationAborts": 8,
+      "deadlocks": 0,
+      "retries": 8,
+      "p50Ms": 38.462,
+      "p95Ms": 71.962,
+      "maxMs": 71.962
+    },
+    {
+      "scenario": "35 删除空房间与新预约竞争，八批每批两请求",
+      "requests": 16,
+      "success": 8,
+      "conflict": 0,
+      "exhausted": 0,
+      "other": 8,
+      "serializationAborts": 8,
+      "deadlocks": 0,
+      "retries": 8,
+      "p50Ms": 52.538,
+      "p95Ms": 84.319,
+      "maxMs": 84.319
+    },
+    {
+      "scenario": "36 两管理员并发提交及同一预览重复提交各生效一次",
+      "requests": 18,
+      "success": 6,
+      "conflict": 12,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 6,
+      "deadlocks": 0,
+      "retries": 6,
+      "p50Ms": 72.346,
+      "p95Ms": 257.921,
+      "maxMs": 257.921
+    }
+  ]
+}

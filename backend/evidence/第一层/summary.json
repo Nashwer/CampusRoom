@@ -1,0 +1,72 @@
+{
+  "layer": "第一层",
+  "testFile": "2026-12-13T04-01-16-368Z.json",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "dependencyPath": "D:\\web06-runtime\\dependencies\\node_modules",
+    "version": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit",
+    "database": "web06_test"
+  },
+  "cases": 31,
+  "passed": 31,
+  "failed": 0,
+  "browserPassed": null,
+  "statusCounts": {
+    "200": 55,
+    "201": 53,
+    "204": 2,
+    "400": 16,
+    "401": 13,
+    "403": 7,
+    "404": 1,
+    "409": 62,
+    "429": 1,
+    "503": 16
+  },
+  "browserResults": [],
+  "concurrency": [
+    {
+      "scenario": "16 多账号并发争用房间，5批每批8请求",
+      "requests": 40,
+      "success": 5,
+      "conflict": 35,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 2,
+      "deadlocks": 0,
+      "retries": 2,
+      "p50Ms": 60.604,
+      "p95Ms": 213.11,
+      "maxMs": 231.942
+    },
+    {
+      "scenario": "17 同账号并发争用不同房间同节次",
+      "requests": 3,
+      "success": 1,
+      "conflict": 2,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 2,
+      "deadlocks": 0,
+      "retries": 2,
+      "p50Ms": 78.475,
+      "p95Ms": 79.197,
+      "maxMs": 79.197
+    },
+    {
+      "scenario": "18 并发达到个人配额，5批每批6请求",
+      "requests": 30,
+      "success": 15,
+      "conflict": 0,
+      "exhausted": 15,
+      "other": 0,
+      "serializationAborts": 60,
+      "deadlocks": 0,
+      "retries": 45,
+      "p50Ms": 146.258,
+      "p95Ms": 183.303,
+      "maxMs": 183.399
+    }
+  ]
+}

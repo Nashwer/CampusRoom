@@ -1,31 +1,60 @@
-# 后端开发入口
+# 后端运行与验收
 
-此目录已约定职责和结构，真实 Express API 尚待实现。接口字段、状态、权限和响应码以根目录 [openapi.yaml](../openapi.yaml) 为准，业务规则见 [设计文档](../docs/design.md)。
+乙负责Express API、认证授权及数据库事务。当前实现根目录OpenAPI的26个操作，HTTP入口、业务处理和数据访问分别维护在src/app.js、业务模块及repository模块中。
 
-建议使用 Node.js、Express、PostgreSQL，独立维护 package.json 和 package-lock.json。初始化依赖后，在本目录补充 npm run dev、npm start 和 npm test 的实际命令及运行环境。预期本地端口为 3000，所有接口保留 /api 前缀。
+## 环境与初始化
 
-## 模块边界
+使用Node.js24、PostgreSQL16。Windows本机准备脚本将依赖和数据库运行文件放在D:\web06-runtime。以下命令从本目录执行。
 
-| 目录 | 职责 |
-| --- | --- |
-| src/routes/ | HTTP 路由、输入校验、领域错误到状态码的映射 |
-| src/middleware/ | 会话身份、权限、CSRF、来源校验、错误处理 |
-| src/services/ | 开放日程计算、预约资格、取消与递补、管理预览、事务编排 |
-| src/repositories/ | 参数化 SQL，接受上层传入的同一事务连接 |
-| tests/ | API、越权、持久化和并发测试 |
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-runtime.ps1
+npm run check
+```
 
-上述目录预留给后端负责人，可按实现需要增加或调整。数据库结构及初始化数据统一放在 ../database，避免出现两套独立建表脚本。
+脚本核对PostgreSQL发布包SHA256，生成独立角色及随机密钥，然后创建开发库web06与测试库web06_test。配置写入本目录.env、.env.test，本机密钥保存在运行目录local-config.json。已有运行目录可重复使用。
 
-## 开发顺序
+已有PostgreSQL环境时，先由该实例管理员创建拥有目标数据库的初始化角色和普通应用角色，按.env.example填写连接，再执行：
 
-1. 数据库初始化与配置读取、匿名会话、注册登录退出。
-2. 房间日程、个人状态、预约创建、修改和取消。
-3. 候补、顺序递补、同时段候补清理和通知。
-4. 管理端房间维护、每周规律、临时封闭、影响预览与提交。
-5. ETag、时间边界、并发事务与持久化验证。
+```powershell
+npm ci --cache D:/web06-runtime/npm-cache
+npm run db:init
+npm run check
+```
 
-普通用户身份从服务端会话读取。管理员角色从用户记录读取，注册固定创建普通用户。后端执行最终资格和归属检查。候补递补及通知必须与取消在同一事务中提交。
+初始化入口为scripts/init-db.js，读取唯一一套../database/schema.sql与seed.sql。重复执行保留业务数据，应用角色只读取固定节次。测试配置参照.env.test.example。
 
-会话采用 room_session Cookie。前端先取 /api/auth/session，通过响应正文取得 CSRF 令牌。开发时允许来源 http://127.0.0.1:5173，若改用 localhost 或其他端口，需同步调整来源配置。Vite 代理应保留浏览器 Origin/Referer。
+## 启动
 
-提供真实配置时，补充不含凭据的 .env.example，列明数据库连接、稳定的会话密钥、端口和允许来源所用的实际变量名。数据库密码及会话密钥仅放本地 .env，不使用 VITE_ 前缀。
+先在../frontend安装依赖并执行npm run build，随后回到本目录执行npm start。访问http://127.0.0.1:3000/使用完整网页，API位于同源/api。前端开发也可单独运行Vite，默认端口5173。来源配置包含浏览器实际使用的协议、主机和端口。
+
+管理员先在网页注册普通账号，再执行：
+
+```powershell
+node --env-file=.env scripts/set-admin.js 已注册的username
+```
+
+刷新页面后取得当前角色。密码使用Argon2id，会话使用PostgreSQL存储。已有会话的身份查询保持只读，登录轮换会话，退出销毁原会话。写操作检查CSRF令牌及来源，并检查数据归属。
+
+## 并发与持久化
+
+业务写入使用同一连接上的SERIALIZABLE事务。40001和40P01触发完整重试，最多三次，分别等待20ms和50ms。部分唯一索引约束房间及用户的同节次有效预约。
+
+候补入队在建立事务快照前，按统一顺序取得当前用户及目标队列的PostgreSQL咨询锁。每次锁等待上限1秒，超时返回503 TRANSACTION_RETRY_EXHAUSTED和Retry-After: 1。取得锁后再次检查资格，提交、回滚及重试均释放锁。清理连接失败时销毁该连接。其他业务写入继续依靠可串行化事务和数据库约束协调。
+
+取消、逐序递补、结束同用户其他候补及结果通知一起提交。读取按时间投影完成和过期状态，日程与个人状态返回ETag。
+
+## 验收与记录
+
+```powershell
+npm test
+npm run test:browser
+npm run test:browser:admin
+npm run test:browser:integrated
+node scripts/summarize-evidence.js 第一层
+node scripts/summarize-evidence.js 第二层
+node scripts/summarize-evidence.js 第三层
+```
+
+API测试限于独立web06_test数据库，其中的夹具会重置业务数据。浏览器测试使用本机Edge，临时文件放在D盘。完整页面脚本还需要前端开发依赖和构建产物，它由Express托管页面，使用真实API和PostgreSQL，覆盖注册、双账号递补及管理预览变更。
+
+原始JSON及TAP保存在evidence/。记录省略密码、Cookie和安全令牌，并保留源码哈希。每层汇总记录对应原始文件名。交付说明见[evidence/交付验收/验证说明.md](evidence/交付验收/验证说明.md)。双账号操作见根目录README，前端异常恢复建议见[联调建议](../docs/前端联调建议.md)。

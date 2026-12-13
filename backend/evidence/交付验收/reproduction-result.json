@@ -1,0 +1,56 @@
+{
+  "batch": "2026-12-12T16-08-28-021Z",
+  "archive": "D:\\web06-runtime\\CampusRoom-source-candidate-20261213.zip",
+  "archiveSha256": "7e1abc110208ca4f4c8a251d49021633f5b3ad9dd7f828c310bb3b944d01710b",
+  "cleanDirectory": "D:\\web06-runtime\\reproduction\\2026-12-12T16-08-28-021Z",
+  "database": "web06_repro_1797091708118",
+  "freshDatabaseInitialized": true,
+  "repeatedInitializationPreserved": true,
+  "sameOriginHTML": true,
+  "restartSessionPreserved": true,
+  "restartReservationPreserved": true,
+  "steps": [
+    {
+      "name": "extract",
+      "code": 0
+    },
+    {
+      "name": "backend-install",
+      "code": 0
+    },
+    {
+      "name": "frontend-install",
+      "code": 0
+    },
+    {
+      "name": "frontend-build",
+      "code": 0
+    },
+    {
+      "name": "initialize-fresh-database",
+      "code": 0
+    },
+    {
+      "name": "initialize-again",
+      "code": 0
+    },
+    {
+      "name": "database-check",
+      "code": 0
+    },
+    {
+      "name": "real-browser-flow",
+      "code": 0
+    },
+    {
+      "name": "independent-node-restart-persistence",
+      "code": 0,
+      "passed": true
+    }
+  ],
+  "browserEvidenceDirectory": "D:\\web06-runtime\\reproduction\\2026-12-12T16-08-28-021Z\\backend\\evidence",
+  "runtime": {
+    "node": "v24.21.0",
+    "platform": "win32"
+  }
+}

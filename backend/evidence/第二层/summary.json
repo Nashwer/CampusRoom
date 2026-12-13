@@ -1,0 +1,139 @@
+{
+  "layer": "第二层",
+  "testFile": "2026-12-13T04-01-31-501Z.json",
+  "browserFile": "2026-12-12T16-05-41-597Z-browser.json",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "dependencyPath": "D:\\web06-runtime\\dependencies\\node_modules",
+    "version": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit",
+    "database": "web06_test"
+  },
+  "cases": 37,
+  "passed": 37,
+  "failed": 0,
+  "browserPassed": true,
+  "statusCounts": {
+    "200": 192,
+    "201": 189,
+    "304": 10,
+    "400": 3,
+    "401": 3,
+    "403": 3,
+    "404": 2,
+    "409": 24,
+    "500": 1,
+    "503": 1
+  },
+  "browserResults": [
+    {
+      "scenario": "浏览器按配置的3秒间隔查询个人快照，304复用正文，取消后获取递补结果",
+      "passed": true,
+      "intervalMs": 3000,
+      "resultDelayMs": 3052.251,
+      "samples": [
+        {
+          "status": 304,
+          "bodyBytes": 0
+        },
+        {
+          "status": 200,
+          "bodyBytes": 963
+        }
+      ]
+    },
+    {
+      "scenario": "A预约，B候补，A取消后B自动取得预约，刷新后查询",
+      "passed": true,
+      "firstReservationId": "31e75a20-8d2d-48c0-8b35-7ad5ffec5b7a",
+      "promotedReservationId": "43749061-02a1-4cd9-b4cc-4468b2bc5eda",
+      "date": "2026-12-14"
+    }
+  ],
+  "concurrency": [
+    {
+      "scenario": "18 八次并发取消仅递补一次并生成一条结果通知",
+      "requests": 8,
+      "success": 8,
+      "conflict": 0,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 0,
+      "deadlocks": 0,
+      "retries": 0,
+      "p50Ms": 152.024,
+      "p95Ms": 278.646,
+      "maxMs": 278.646
+    },
+    {
+      "scenario": "19 取消与新入队交错，10批每批2请求",
+      "requests": 20,
+      "success": 10,
+      "conflict": 10,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 10,
+      "deadlocks": 0,
+      "retries": 10,
+      "p50Ms": 20.736,
+      "p95Ms": 84.607,
+      "maxMs": 85.351
+    },
+    {
+      "scenario": "20 同账号八次并发入队保留一条有效候补",
+      "requests": 8,
+      "success": 1,
+      "conflict": 7,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 0,
+      "deadlocks": 0,
+      "retries": 0,
+      "p50Ms": 229.767,
+      "p95Ms": 457.012,
+      "maxMs": 457.012
+    },
+    {
+      "scenario": "21 六次并发加入候补保持配额上限",
+      "requests": 6,
+      "success": 5,
+      "conflict": 1,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 0,
+      "deadlocks": 0,
+      "retries": 0,
+      "p50Ms": 73.398,
+      "p95Ms": 169.832,
+      "maxMs": 169.832
+    },
+    {
+      "scenario": "22 同时取消两间房保持用户同节次唯一，5批每批2请求",
+      "requests": 10,
+      "success": 10,
+      "conflict": 0,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 5,
+      "deadlocks": 0,
+      "retries": 5,
+      "p50Ms": 24.671,
+      "p95Ms": 64.793,
+      "maxMs": 64.793
+    },
+    {
+      "scenario": "34 并发入队后按服务器序号逐个递补",
+      "requests": 35,
+      "success": 35,
+      "conflict": 0,
+      "exhausted": 0,
+      "other": 0,
+      "serializationAborts": 0,
+      "deadlocks": 0,
+      "retries": 0,
+      "p50Ms": 163.999,
+      "p95Ms": 286.111,
+      "maxMs": 317.182
+    }
+  ]
+}

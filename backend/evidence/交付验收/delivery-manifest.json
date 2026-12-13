@@ -1,0 +1,9 @@
+{
+  "archive": "D:\\web06-runtime\\CampusRoom-source-candidate-20261213.zip",
+  "sha256": "7e1abc110208ca4f4c8a251d49021633f5b3ad9dd7f828c310bb3b944d01710b",
+  "fileCount": 89,
+  "sourceMatchesTestedPackage": true,
+  "cleanDirectory": "D:\\web06-runtime\\reproduction\\2026-12-12T16-08-28-021Z",
+  "nodeRestartPersistence": true,
+  "scope": "D盘集成候选源码包，早于发布前换行和测试采集修订；当前分支依据release-verification.json"
+}

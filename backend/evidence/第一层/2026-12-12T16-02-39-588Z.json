@@ -1,0 +1,4619 @@
+{
+  "batch": "2026-12-12T16-02-39-588Z",
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "dependencyPath": "D:\\web06-runtime\\dependencies\\node_modules",
+    "version": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit",
+    "database": "web06_test"
+  },
+  "sourceHashes": {
+    "src/admin-repository.js": "304848f02abf39921d0a51f27db1b447e80da9a17b3abcc842a00378c2646aa3",
+    "src/admin.js": "a04afcb439cef25e4b9b821ee954e69edbdcbe0f6608abf4cde1afc0666c2078",
+    "src/app.js": "28cdfbe5066360f89e6648bbbaec9a69b26a3af1cdd4bfdf8ec99dd2fd183cfb",
+    "src/auth.js": "a8e81494875b5177dc38ed85e6ec7f6f326b1b2fbcad6ace9c269779dbea9862",
+    "src/booking.js": "0bde9222da71397ee7823b370b08033ad17833a25b00c685664f6fd6b958c3b0",
+    "src/conditional.js": "c3b27e99d2fb42b058c10ffa91e083e9e32386e80494a44234f03ce49c02033c",
+    "src/config.js": "0d1d5b24df7f7e40832193b98ff060fa8ff9029bf463b5bab9475adf69c68e79",
+    "src/db.js": "741af00803cb519db7e2eb80a511232bfd92700edee68fdd5037535a2d09b173",
+    "src/errors.js": "cefae06bb4744f7fe670602d6b51e38452c75354dcb75467440a691618c538c1",
+    "src/notification-repository.js": "1e757c64f326d89f53e71d37068204b4f2934b31358f7e69d5fa630396d21a6f",
+    "src/personal.js": "ac6e57e4bec47b901767a0f84c1e4873ebaaa667f7da7f6255a44e2a4d75df78",
+    "src/preview-token.js": "3212f0dc7a8e70166bc6ebc36860b9aa74a635543c9c92293dc112fb12f588cf",
+    "src/repository.js": "8d66c9045bdd3fb133e391fe2a9834cdb67d8618deb0bdacea42dbafd348ffb2",
+    "src/rules.js": "8e2a808fda4ff614d27bcaaa802760c87b7d7630cab2653aaa0739f70a01e594",
+    "src/server.js": "1d10e01a3562c56f24fbedef5807bb82620e14edd3f133970697239e280a0ec5",
+    "src/time.js": "1878c8c834497bfcee2032755487518505fed91df4e6c7bf4e9d116cbd35f03d",
+    "src/waitlist-repository.js": "b65805e94591bea4edadbb6efecdb2d93aa5052a24feb99dd970ffead9fe9c53",
+    "src/waitlist.js": "895378efdd60e9e5205e57f9eb05c1574089ee2786c97f7a8bcf2477d7fa55ea",
+    "../database/README.md": "63b587ad68ac30f0b2fcab346f719cb5c1b162b80a0d0155cd38e52bde5e9593",
+    "../database/schema.sql": "bf3d692a832510d86a6eaa2ba357717a03f2bb6a4346f9ea0f43b94b595e8584",
+    "../database/seed.sql": "c4ee68c37797eee94160120c6cd05bff4b60e5c06ef03287ec06b486f4401710",
+    "test/layer1.test.js": "9973d9d7d6210a25fa4490fc7e72706fa5133acb3917b7efd30dcda837bcb3f5",
+    "test/layer2.test.js": "dbcb081714051b772f137f8c0cba70f094d9205355e7dd90589454c76526d758",
+    "test/layer3.test.js": "6fff045531393637d0ebfb121249f7199538a434e9770f3413a763c21eb83c4d",
+    "openapi.yaml": "f278f0f727fb35add106a5cee2e301590a8001c32045078f53c436c58bf4bba7",
+    "docs/design.md": "eb3d71a5d3cf27f8caf2e7de3aeedfcd1dcc6dddfc3cf43fc67608c2d858a2a6"
+  },
+  "scope": "第一层HTTP及真实PostgreSQL验证；业务时间边界采用测试注入时钟；子进程重启使用实际服务器时间",
+  "cases": [
+    {
+      "name": "01 配置、固定节次及上海日期跨日",
+      "passed": true,
+      "durationMs": 15.13
+    },
+    {
+      "name": "02 匿名会话、Cookie与登录标识轮换",
+      "passed": true,
+      "durationMs": 9.187
+    },
+    {
+      "name": "03 密码哈希与统一登录失败响应",
+      "passed": true,
+      "durationMs": 93.094
+    },
+    {
+      "name": "04 注册字段校验及角色注入",
+      "passed": true,
+      "durationMs": 142.94
+    },
+    {
+      "name": "05 CSRF令牌与来源逐项检查",
+      "passed": true,
+      "durationMs": 147.001
+    },
+    {
+      "name": "06 匿名访问与普通用户管理权限",
+      "passed": true,
+      "durationMs": 16.829
+    },
+    {
+      "name": "07 双账号预约、修改、取消及幂等",
+      "passed": true,
+      "durationMs": 323.695
+    },
+    {
+      "name": "08 申请归属检查与个人记录隔离",
+      "passed": true,
+      "durationMs": 75.94
+    },
+    {
+      "name": "09 日程隐私、本人标识与分页",
+      "passed": true,
+      "durationMs": 198.613
+    },
+    {
+      "name": "10 同账号同时段唯一与重复提交",
+      "passed": true,
+      "durationMs": 78.488
+    },
+    {
+      "name": "11 人数及请求结构校验",
+      "passed": true,
+      "durationMs": 136.458
+    },
+    {
+      "name": "12 日期窗口与实际日历校验",
+      "passed": true,
+      "durationMs": 94.779
+    },
+    {
+      "name": "13 每周开放与临时封闭覆盖",
+      "passed": true,
+      "durationMs": 104.382
+    },
+    {
+      "name": "14 开始前一毫秒、开始时刻与完成投影",
+      "passed": true,
+      "durationMs": 134.255
+    },
+    {
+      "name": "15 未来配额及进行中预约的计数",
+      "passed": true,
+      "durationMs": 124.271
+    },
+    {
+      "name": "16 多账号并发争用房间，5批每批8请求",
+      "passed": true,
+      "durationMs": 533.932
+    },
+    {
+      "name": "17 同账号并发争用不同房间同节次",
+      "passed": true,
+      "durationMs": 81.686
+    },
+    {
+      "name": "18 并发达到个人配额，5批每批6请求",
+      "passed": true,
+      "durationMs": 1713.243
+    },
+    {
+      "name": "19 部分唯一索引与固定节次写权限",
+      "passed": true,
+      "durationMs": 51.083
+    },
+    {
+      "name": "20 完整事务重试与通知原子回滚",
+      "passed": true,
+      "durationMs": 118.425
+    },
+    {
+      "name": "21 重试耗尽边界与事务回滚",
+      "passed": true,
+      "durationMs": 116.56
+    },
+    {
+      "name": "22 查询采用只读事务",
+      "passed": true,
+      "durationMs": 91.486
+    },
+    {
+      "name": "23 原始用途作为JSON数据返回与SQL参数绑定",
+      "passed": true,
+      "durationMs": 49.889
+    },
+    {
+      "name": "24 退出清除Cookie及服务端会话",
+      "passed": true,
+      "durationMs": 207.404
+    },
+    {
+      "name": "25 登录与注册共享限流",
+      "passed": true,
+      "durationMs": 838.922
+    },
+    {
+      "name": "26 应用重新创建后会话及预约持久保留",
+      "passed": true,
+      "durationMs": 623.552
+    },
+    {
+      "name": "27 独立Node进程退出后重启查询",
+      "passed": true,
+      "durationMs": 2186.73
+    },
+    {
+      "name": "28 HTTP重试耗尽响应与Retry-After",
+      "passed": true,
+      "durationMs": 605.614
+    },
+    {
+      "name": "29 直接预约清理同时段候补及通知的事务一致性",
+      "passed": true,
+      "durationMs": 183.178
+    },
+    {
+      "name": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "passed": true,
+      "durationMs": 208.019
+    },
+    {
+      "name": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "passed": true,
+      "durationMs": 255.662
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 217.193
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 187.309
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 69.443
+    },
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 3.636
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 37.444
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 40.975
+    },
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 3.438
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 46.912
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 55.215
+    },
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 4.045
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 53.904
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 56.867
+    },
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 2.626
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 38.967
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 43.255
+    },
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 2.998
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 38.17
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 41.794
+    },
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 2.779
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 40.813
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 48.843
+    },
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 2.75
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 44.834
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 46.989
+    },
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 5.152
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 43.713
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 58.787
+    },
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 6.032
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 53.837
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 37.288
+    },
+    {
+      "case": "01 配置、固定节次及上海日期跨日",
+      "method": "GET",
+      "path": "/config",
+      "status": 200,
+      "durationMs": 13.201
+    },
+    {
+      "case": "02 匿名会话、Cookie与登录标识轮换",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 2.662
+    },
+    {
+      "case": "02 匿名会话、Cookie与登录标识轮换",
+      "method": "GET",
+      "path": "/rooms",
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "durationMs": 6.177
+    },
+    {
+      "case": "03 密码哈希与统一登录失败响应",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 2.859
+    },
+    {
+      "case": "03 密码哈希与统一登录失败响应",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401,
+      "code": "INVALID_CREDENTIALS",
+      "durationMs": 46.506
+    },
+    {
+      "case": "03 密码哈希与统一登录失败响应",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401,
+      "code": "INVALID_CREDENTIALS",
+      "durationMs": 40.654
+    },
+    {
+      "case": "04 注册字段校验及角色注入",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 6.375
+    },
+    {
+      "case": "04 注册字段校验及角色注入",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 6.81
+    },
+    {
+      "case": "04 注册字段校验及角色注入",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 409,
+      "code": "USERNAME_TAKEN",
+      "durationMs": 129.353
+    },
+    {
+      "case": "05 CSRF令牌与来源逐项检查",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 403,
+      "code": "CSRF_INVALID",
+      "durationMs": 8.565
+    },
+    {
+      "case": "05 CSRF令牌与来源逐项检查",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 403,
+      "code": "CSRF_INVALID",
+      "durationMs": 6.785
+    },
+    {
+      "case": "05 CSRF令牌与来源逐项检查",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 403,
+      "code": "CSRF_INVALID",
+      "durationMs": 6.193
+    },
+    {
+      "case": "05 CSRF令牌与来源逐项检查",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 403,
+      "code": "CSRF_INVALID",
+      "durationMs": 4.613
+    },
+    {
+      "case": "05 CSRF令牌与来源逐项检查",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 120.11
+    },
+    {
+      "case": "06 匿名访问与普通用户管理权限",
+      "method": "GET",
+      "path": "/rooms",
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "durationMs": 2.681
+    },
+    {
+      "case": "06 匿名访问与普通用户管理权限",
+      "method": "GET",
+      "path": "/schedule?date=2030-01-07",
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "durationMs": 3.125
+    },
+    {
+      "case": "06 匿名访问与普通用户管理权限",
+      "method": "GET",
+      "path": "/me/reservations",
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "durationMs": 3.508
+    },
+    {
+      "case": "06 匿名访问与普通用户管理权限",
+      "method": "GET",
+      "path": "/admin/rooms",
+      "status": 403,
+      "code": "FORBIDDEN",
+      "durationMs": 7.162
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 32.512
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 11.156
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "method": "PATCH",
+      "path": "/reservations/498d35f4-f81c-4603-bec2-0848e4d32f7e",
+      "status": 200,
+      "durationMs": 93.787
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "method": "DELETE",
+      "path": "/reservations/498d35f4-f81c-4603-bec2-0848e4d32f7e",
+      "status": 200,
+      "durationMs": 92.335
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "method": "DELETE",
+      "path": "/reservations/498d35f4-f81c-4603-bec2-0848e4d32f7e",
+      "status": 200,
+      "durationMs": 11.292
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 17.864
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "method": "GET",
+      "path": "/me/reservations?scope=history",
+      "status": 200,
+      "durationMs": 64.115
+    },
+    {
+      "case": "08 申请归属检查与个人记录隔离",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 31.384
+    },
+    {
+      "case": "08 申请归属检查与个人记录隔离",
+      "method": "PATCH",
+      "path": "/reservations/ce29f8e6-dc6d-44dc-8123-9658a416c627",
+      "status": 403,
+      "code": "FORBIDDEN",
+      "durationMs": 11.526
+    },
+    {
+      "case": "08 申请归属检查与个人记录隔离",
+      "method": "DELETE",
+      "path": "/reservations/ce29f8e6-dc6d-44dc-8123-9658a416c627",
+      "status": 403,
+      "code": "FORBIDDEN",
+      "durationMs": 11.341
+    },
+    {
+      "case": "08 申请归属检查与个人记录隔离",
+      "method": "GET",
+      "path": "/me/reservations",
+      "status": 200,
+      "durationMs": 11.426
+    },
+    {
+      "case": "09 日程隐私、本人标识与分页",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 44.521
+    },
+    {
+      "case": "09 日程隐私、本人标识与分页",
+      "method": "GET",
+      "path": "/schedule?date=2030-01-07&page=1&pageSize=1",
+      "status": 200,
+      "durationMs": 82.391
+    },
+    {
+      "case": "09 日程隐私、本人标识与分页",
+      "method": "GET",
+      "path": "/schedule?date=2030-01-07&page=1&pageSize=1",
+      "status": 200,
+      "durationMs": 18.197
+    },
+    {
+      "case": "09 日程隐私、本人标识与分页",
+      "method": "GET",
+      "path": "/rooms?minCapacity=7",
+      "status": 200,
+      "durationMs": 43.056
+    },
+    {
+      "case": "09 日程隐私、本人标识与分页",
+      "method": "GET",
+      "path": "/rooms?page=99",
+      "status": 200,
+      "durationMs": 9.948
+    },
+    {
+      "case": "10 同账号同时段唯一与重复提交",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 55.249
+    },
+    {
+      "case": "10 同账号同时段唯一与重复提交",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "ALREADY_RESERVED",
+      "durationMs": 10.338
+    },
+    {
+      "case": "10 同账号同时段唯一与重复提交",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "USER_TIME_CONFLICT",
+      "durationMs": 12.49
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 19.245
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 7.359
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 7.42
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 6.097
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 7.351
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 11.273
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "method": "GET",
+      "path": "/rooms?page=0",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 6.754
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "method": "GET",
+      "path": "/rooms?extra=1",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 9.693
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "method": "GET",
+      "path": "/rooms/not-a-uuid",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 20.73
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "method": "GET",
+      "path": "/rooms/cfe82484-502f-4445-9a47-6d79f4c6799b",
+      "status": 404,
+      "code": "NOT_FOUND",
+      "durationMs": 39.81
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 8.693
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "method": "GET",
+      "path": "/schedule?date=2030-02-30",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 6.61
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 8.739
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "method": "GET",
+      "path": "/schedule?date=2030-01-06",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 7.244
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 8.436
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "method": "GET",
+      "path": "/schedule?date=2030-01-14",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "durationMs": 6.015
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 48.575
+    },
+    {
+      "case": "13 每周开放与临时封闭覆盖",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "ROOM_CLOSED",
+      "durationMs": 15.827
+    },
+    {
+      "case": "13 每周开放与临时封闭覆盖",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "ROOM_CLOSED",
+      "durationMs": 11.1
+    },
+    {
+      "case": "13 每周开放与临时封闭覆盖",
+      "method": "GET",
+      "path": "/schedule?date=2030-01-07",
+      "status": 200,
+      "durationMs": 39.999
+    },
+    {
+      "case": "13 每周开放与临时封闭覆盖",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 22.705
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 55.672
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_STARTED",
+      "durationMs": 9.492
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "method": "DELETE",
+      "path": "/reservations/9f988208-1c0f-48e3-ae1e-861bb69b6882",
+      "status": 409,
+      "code": "SLOT_STARTED",
+      "durationMs": 10.814
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "method": "PATCH",
+      "path": "/reservations/9f988208-1c0f-48e3-ae1e-861bb69b6882",
+      "status": 409,
+      "code": "SLOT_STARTED",
+      "durationMs": 11.489
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "method": "GET",
+      "path": "/schedule?date=2030-01-07",
+      "status": 200,
+      "durationMs": 20.495
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "method": "GET",
+      "path": "/me/reservations?scope=history",
+      "status": 200,
+      "durationMs": 10.649
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 49.746
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 19.373
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 17.109
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 16.541
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "USER_QUOTA_REACHED",
+      "durationMs": 10.78
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "method": "GET",
+      "path": "/me/reservations",
+      "status": 200,
+      "durationMs": 10.311
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 87.628
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 141.213
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 154.771
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 171.719
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 184.048
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 194.943
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 209.333
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 218.176
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 74.831
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 81.011
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 80.024
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 83.187
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 81.175
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 80.64
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 83.339
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 84.112
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 79.599
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 87.943
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 87.747
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 88.672
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 90.167
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 87.847
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 89.443
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 89.38
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 55.726
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 62.296
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 61.013
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 62.056
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 63.494
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 65.241
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 63.85
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 63.146
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 46.224
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 49.901
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 52.829
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 52.762
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 52.682
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 55.103
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 56.39
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "SLOT_TAKEN",
+      "durationMs": 55.418
+    },
+    {
+      "case": "17 同账号并发争用不同房间同节次",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 38.41
+    },
+    {
+      "case": "17 同账号并发争用不同房间同节次",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "USER_TIME_CONFLICT",
+      "durationMs": 68.109
+    },
+    {
+      "case": "17 同账号并发争用不同房间同节次",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 409,
+      "code": "USER_TIME_CONFLICT",
+      "durationMs": 68.056
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 40.778
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 84.393
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 166.236
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 167.444
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 169.813
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 168.506
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 54.6
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 92.973
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 173.327
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 177.859
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 183.624
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 184.019
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 47.172
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 88.903
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 163.466
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 168.103
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 166.138
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 168.346
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 49.058
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 93.985
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 172.053
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 170.744
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 171.84
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 173.759
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 50.898
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 94.52
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 169.044
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 176.197
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 175.689
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 177.099
+    },
+    {
+      "case": "19 部分唯一索引与固定节次写权限",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 35.2
+    },
+    {
+      "case": "22 查询采用只读事务",
+      "method": "GET",
+      "path": "/schedule?date=2030-01-07",
+      "status": 200,
+      "durationMs": 43.128
+    },
+    {
+      "case": "22 查询采用只读事务",
+      "method": "GET",
+      "path": "/me/reservations",
+      "status": 200,
+      "durationMs": 10.342
+    },
+    {
+      "case": "22 查询采用只读事务",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 17.902
+    },
+    {
+      "case": "22 查询采用只读事务",
+      "method": "GET",
+      "path": "/me/reservations?scope=history",
+      "status": 200,
+      "durationMs": 10.53
+    },
+    {
+      "case": "23 原始用途作为JSON数据返回与SQL参数绑定",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 45.225
+    },
+    {
+      "case": "24 退出清除Cookie及服务端会话",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 7.822
+    },
+    {
+      "case": "24 退出清除Cookie及服务端会话",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 80.934
+    },
+    {
+      "case": "24 退出清除Cookie及服务端会话",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 97.857
+    },
+    {
+      "case": "24 退出清除Cookie及服务端会话",
+      "method": "POST",
+      "path": "/auth/logout",
+      "status": 204,
+      "durationMs": 16.285
+    },
+    {
+      "case": "24 退出清除Cookie及服务端会话",
+      "method": "GET",
+      "path": "/rooms",
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "durationMs": 4.044
+    },
+    {
+      "case": "25 登录与注册共享限流",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 111.554
+    },
+    {
+      "case": "25 登录与注册共享限流",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401,
+      "code": "INVALID_CREDENTIALS",
+      "durationMs": 145.508
+    },
+    {
+      "case": "25 登录与注册共享限流",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401,
+      "code": "INVALID_CREDENTIALS",
+      "durationMs": 73.631
+    },
+    {
+      "case": "25 登录与注册共享限流",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 429,
+      "code": "RATE_LIMITED",
+      "durationMs": 48.587
+    },
+    {
+      "case": "26 应用重新创建后会话及预约持久保留",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 58.344
+    },
+    {
+      "case": "26 应用重新创建后会话及预约持久保留",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 148.431
+    },
+    {
+      "case": "26 应用重新创建后会话及预约持久保留",
+      "method": "GET",
+      "path": "/me/reservations",
+      "status": 200,
+      "durationMs": 77.552
+    },
+    {
+      "case": "27 独立Node进程退出后重启查询",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 90.897
+    },
+    {
+      "case": "27 独立Node进程退出后重启查询",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 59.452
+    },
+    {
+      "case": "27 独立Node进程退出后重启查询",
+      "method": "GET",
+      "path": "/me/reservations",
+      "status": 200,
+      "durationMs": 32.758
+    },
+    {
+      "case": "28 HTTP重试耗尽响应与Retry-After",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 503,
+      "code": "TRANSACTION_RETRY_EXHAUSTED",
+      "durationMs": 239.133
+    },
+    {
+      "case": "29 直接预约清理同时段候补及通知的事务一致性",
+      "method": "POST",
+      "path": "/reservations",
+      "status": 201,
+      "durationMs": 133.823
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 8.033
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 76.638
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 83.713
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "method": "POST",
+      "path": "/auth/logout",
+      "status": 204,
+      "durationMs": 6.477
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "method": "GET",
+      "path": "/rooms",
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "durationMs": 5.313
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 24.23
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "method": "GET",
+      "path": "/rooms",
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "durationMs": 4.604
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 5.941
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "durationMs": 72.512
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 74.471
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "durationMs": 73.257
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "method": "GET",
+      "path": "/rooms",
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "durationMs": 3.425
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "method": "GET",
+      "path": "/auth/session",
+      "status": 200,
+      "durationMs": 83.04
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "method": "GET",
+      "path": "/rooms",
+      "status": 401,
+      "code": "AUTH_REQUIRED",
+      "durationMs": 4.14
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "method": "GET",
+      "path": "/rooms",
+      "status": 200,
+      "durationMs": 12.748
+    }
+  ],
+  "logs": [
+    {
+      "event": "http_request",
+      "requestId": "c42140d0-51c5-43b4-b0a0-c54c452c7e6a",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 135.943
+    },
+    {
+      "event": "http_request",
+      "requestId": "0585b9d1-b51a-493d-99e4-af928b664392",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 173.827,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 9.294
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "af400fd1-784e-4416-b633-7ae4277629ad",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 67.761
+    },
+    {
+      "event": "http_request",
+      "requestId": "fe69bb63-a9d3-46f8-b31c-f40b2d2082a5",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 2.088
+    },
+    {
+      "event": "http_request",
+      "requestId": "43cd02a5-a301-49cc-a882-c516942a5a65",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 35.717,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 1.661
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "d09edac9-cf10-4d07-aa68-2268137cb4ab",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 39.398
+    },
+    {
+      "event": "http_request",
+      "requestId": "4839c91a-f6bd-4579-b0e6-b02fe6379f4c",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 2.018
+    },
+    {
+      "event": "http_request",
+      "requestId": "20d62735-3b98-46b4-9120-17c98c93b107",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 44.681,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 2.57
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "c61b40e2-4a41-4d96-aa0b-bf2ec41366c3",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 52.307
+    },
+    {
+      "event": "http_request",
+      "requestId": "8154cafb-6288-4433-bb2d-99f20193e00d",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 2.305
+    },
+    {
+      "event": "http_request",
+      "requestId": "6faf0bbf-7ecd-42f1-90ff-275613d82f9d",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 51.886,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 3.309
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "82567a29-c342-4dc3-bd09-7845d8afa083",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 54.736
+    },
+    {
+      "event": "http_request",
+      "requestId": "18e9f329-d0d5-4d89-beae-abd3f4255416",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 1.735
+    },
+    {
+      "event": "http_request",
+      "requestId": "96715864-add6-4bf1-9884-9f7c06d5e50f",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 37.688,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 1.823
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "f6071220-e953-4b2b-afef-08aa09a631b2",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 42.02
+    },
+    {
+      "event": "http_request",
+      "requestId": "3b437324-393f-49a5-8823-2bd983b6a5c0",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 1.898
+    },
+    {
+      "event": "http_request",
+      "requestId": "0e50a1b9-f316-4b49-9cb9-a9d8d4851ffa",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 36.891,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 1.772
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "2562d76e-d4f2-4fd7-b6c9-42be67aace2e",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 40.887
+    },
+    {
+      "event": "http_request",
+      "requestId": "8730a052-1c35-42bd-a531-22ed94b60af1",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 1.742
+    },
+    {
+      "event": "http_request",
+      "requestId": "ed42fab3-bd55-4b9c-810b-f622dc16fe10",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 39.416,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 2.435
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "2eeb405a-bc53-4b61-b107-b528f518794a",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 47.852
+    },
+    {
+      "event": "http_request",
+      "requestId": "d1bb5cd7-393f-4702-b951-78516fe11363",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 1.726
+    },
+    {
+      "event": "http_request",
+      "requestId": "ac4ea11b-eb1a-4b2f-9998-12b31ac7a923",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 43.453,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 1.928
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "41190ced-1b1b-44d8-9684-fd92ddef3e9c",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 45.837
+    },
+    {
+      "event": "http_request",
+      "requestId": "11d2207c-80ad-45f3-b321-f24f79f095ec",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 3.469
+    },
+    {
+      "event": "http_request",
+      "requestId": "1410e708-58a4-48e9-8986-1a2914d07053",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 41.899,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 1.873
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "c972a568-4672-4f31-a8f5-1ca7a1e152e8",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 57.572
+    },
+    {
+      "event": "http_request",
+      "requestId": "66c95c80-184c-4722-847f-30973e44e3aa",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 4.034
+    },
+    {
+      "event": "http_request",
+      "requestId": "7f7e9754-acca-4493-80d2-67b6b9dcdc4d",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 51.534,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 1.986
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "2cb8a8cc-26b2-49eb-a18f-36dd0032d2ce",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 36.379
+    },
+    {
+      "case": "01 配置、固定节次及上海日期跨日",
+      "event": "http_request",
+      "requestId": "bb10e047-8a1b-4306-82cb-be570f8e2f15",
+      "method": "GET",
+      "path": "/api/config",
+      "status": 200,
+      "durationMs": 12.062
+    },
+    {
+      "case": "02 匿名会话、Cookie与登录标识轮换",
+      "event": "http_request",
+      "requestId": "9247d241-6cf1-4c80-9480-871a4f9e053a",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 1.733
+    },
+    {
+      "case": "02 匿名会话、Cookie与登录标识轮换",
+      "event": "http_request",
+      "requestId": "5f89db4c-cffc-4a6e-83c6-402359cb04e0",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 401,
+      "durationMs": 2.65
+    },
+    {
+      "case": "03 密码哈希与统一登录失败响应",
+      "event": "http_request",
+      "requestId": "99c43e7c-7a1b-495d-821e-7ca8ac05be39",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 1.927
+    },
+    {
+      "case": "03 密码哈希与统一登录失败响应",
+      "event": "http_request",
+      "requestId": "357d2ce1-707f-41c1-86bb-4bb347fb77b0",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 401,
+      "durationMs": 45.292
+    },
+    {
+      "case": "03 密码哈希与统一登录失败响应",
+      "event": "http_request",
+      "requestId": "272e6a78-21df-4b5f-82a4-f2a57cf9a187",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 401,
+      "durationMs": 39.183
+    },
+    {
+      "case": "04 注册字段校验及角色注入",
+      "event": "http_request",
+      "requestId": "741bed47-3412-4c8f-89e8-0dd078f8b96b",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 4.307
+    },
+    {
+      "case": "04 注册字段校验及角色注入",
+      "event": "http_request",
+      "requestId": "86820139-4356-4db2-bf1b-0bac58bde7c8",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 400,
+      "durationMs": 4.191
+    },
+    {
+      "case": "04 注册字段校验及角色注入",
+      "event": "http_request",
+      "requestId": "f0647b22-b316-49d8-b9b9-86fa467ce2b6",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 409,
+      "durationMs": 125.553,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 14.856
+      }
+    },
+    {
+      "case": "05 CSRF令牌与来源逐项检查",
+      "event": "http_request",
+      "requestId": "c1676cde-2300-4227-91ec-33185f4a951b",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 403,
+      "durationMs": 4.659
+    },
+    {
+      "case": "05 CSRF令牌与来源逐项检查",
+      "event": "http_request",
+      "requestId": "3e984236-cebc-445a-897d-156b7cda4eac",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 403,
+      "durationMs": 3.782
+    },
+    {
+      "case": "05 CSRF令牌与来源逐项检查",
+      "event": "http_request",
+      "requestId": "1d611e4a-c7a0-40a3-97c2-21aecbda257f",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 403,
+      "durationMs": 3.291
+    },
+    {
+      "case": "05 CSRF令牌与来源逐项检查",
+      "event": "http_request",
+      "requestId": "16baa3bb-608d-4037-8a2b-31be1a7510d8",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 403,
+      "durationMs": 2.503
+    },
+    {
+      "case": "05 CSRF令牌与来源逐项检查",
+      "event": "http_request",
+      "requestId": "411086d0-747c-4cc0-8409-e32ba91252ee",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 116.794,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 39.34
+      }
+    },
+    {
+      "case": "06 匿名访问与普通用户管理权限",
+      "event": "http_request",
+      "requestId": "df10ec15-9b09-4bbc-9c62-111f92424df7",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 401,
+      "durationMs": 1.047
+    },
+    {
+      "case": "06 匿名访问与普通用户管理权限",
+      "event": "http_request",
+      "requestId": "da2463f6-c768-4f42-be59-5ccc5958a324",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 401,
+      "durationMs": 1.296
+    },
+    {
+      "case": "06 匿名访问与普通用户管理权限",
+      "event": "http_request",
+      "requestId": "c767f91e-98a0-4e36-904e-af3a7e5d39b0",
+      "method": "GET",
+      "path": "/api/me/reservations",
+      "status": 401,
+      "durationMs": 1.021
+    },
+    {
+      "case": "06 匿名访问与普通用户管理权限",
+      "event": "http_request",
+      "requestId": "a16b549d-25ee-478c-ba1a-9c3e7b26a4c1",
+      "method": "GET",
+      "path": "/api/admin/rooms",
+      "status": 403,
+      "durationMs": 5.107
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "event": "http_request",
+      "requestId": "972d54c2-4e77-4963-be37-be99aaf8099d",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 29.716,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 24.518
+      }
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "event": "http_request",
+      "requestId": "57875b0d-2d93-4656-9fcb-f168ff617cfa",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 8.679,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 3.582
+      }
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "event": "http_request",
+      "requestId": "34e23443-84b0-4e7a-a616-3785a6181df7",
+      "method": "PATCH",
+      "path": "/api/reservations/498d35f4-f81c-4603-bec2-0848e4d32f7e",
+      "status": 200,
+      "durationMs": 91.109,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 8.72
+      }
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "event": "http_request",
+      "requestId": "85db7388-4d15-4a57-b810-714b03ba30ce",
+      "method": "DELETE",
+      "path": "/api/reservations/498d35f4-f81c-4603-bec2-0848e4d32f7e",
+      "status": 200,
+      "durationMs": 89.77,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 10.755
+      }
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "event": "http_request",
+      "requestId": "ba3d84dd-7ac1-4b65-aa0f-0974d6126fa0",
+      "method": "DELETE",
+      "path": "/api/reservations/498d35f4-f81c-4603-bec2-0848e4d32f7e",
+      "status": 200,
+      "durationMs": 9.108,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 3.827
+      }
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "event": "http_request",
+      "requestId": "1c25cc15-d086-47bd-9033-23f18e86d48d",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 15.11,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 9.761
+      }
+    },
+    {
+      "case": "07 双账号预约、修改、取消及幂等",
+      "event": "http_request",
+      "requestId": "d2309874-7c52-467e-ac3f-b44883f39312",
+      "method": "GET",
+      "path": "/api/me/reservations",
+      "status": 200,
+      "durationMs": 60.042
+    },
+    {
+      "case": "08 申请归属检查与个人记录隔离",
+      "event": "http_request",
+      "requestId": "d3ea6b23-742f-45e1-8cf0-fb2899041611",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 28.236,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 22
+      }
+    },
+    {
+      "case": "08 申请归属检查与个人记录隔离",
+      "event": "http_request",
+      "requestId": "97dfe961-260e-4e2b-a4fb-99d5d312fccf",
+      "method": "PATCH",
+      "path": "/api/reservations/ce29f8e6-dc6d-44dc-8123-9658a416c627",
+      "status": 403,
+      "durationMs": 8.584,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 2.281
+      }
+    },
+    {
+      "case": "08 申请归属检查与个人记录隔离",
+      "event": "http_request",
+      "requestId": "0b4e529d-4d63-4ab5-81f1-bc55fb2145b1",
+      "method": "DELETE",
+      "path": "/api/reservations/ce29f8e6-dc6d-44dc-8123-9658a416c627",
+      "status": 403,
+      "durationMs": 9.048,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 3.413
+      }
+    },
+    {
+      "case": "08 申请归属检查与个人记录隔离",
+      "event": "http_request",
+      "requestId": "c538f2aa-ee39-4cd4-b570-4b3c119963b0",
+      "method": "GET",
+      "path": "/api/me/reservations",
+      "status": 200,
+      "durationMs": 9.185
+    },
+    {
+      "case": "09 日程隐私、本人标识与分页",
+      "event": "http_request",
+      "requestId": "be9fb7e0-d665-4276-a9cd-84793a338686",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 41.886,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 35.642
+      }
+    },
+    {
+      "case": "09 日程隐私、本人标识与分页",
+      "event": "http_request",
+      "requestId": "db37d3b8-ff46-4f09-8a67-d7680b3dbcb5",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 200,
+      "durationMs": 77.178
+    },
+    {
+      "case": "09 日程隐私、本人标识与分页",
+      "event": "http_request",
+      "requestId": "6fdbac01-62ca-4734-8723-600b2ee60910",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 200,
+      "durationMs": 15.819
+    },
+    {
+      "case": "09 日程隐私、本人标识与分页",
+      "event": "http_request",
+      "requestId": "8710c0eb-0d66-48c3-aeb4-3bf0538a79dd",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 200,
+      "durationMs": 41.194
+    },
+    {
+      "case": "09 日程隐私、本人标识与分页",
+      "event": "http_request",
+      "requestId": "b3791ea4-ff08-48bd-a3ab-bc09ab393024",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 200,
+      "durationMs": 7.86
+    },
+    {
+      "case": "10 同账号同时段唯一与重复提交",
+      "event": "http_request",
+      "requestId": "f43bc93a-930b-4244-8697-7bba48604761",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 52.464,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 46.333
+      }
+    },
+    {
+      "case": "10 同账号同时段唯一与重复提交",
+      "event": "http_request",
+      "requestId": "45b58d18-6232-4519-acf8-67d031552340",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 7.932,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 4.236
+      }
+    },
+    {
+      "case": "10 同账号同时段唯一与重复提交",
+      "event": "http_request",
+      "requestId": "f602a9ab-75d8-4846-a379-3a0d968edd0a",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 9.957,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 5.124
+      }
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "event": "http_request",
+      "requestId": "1ab05b7b-027a-4f8a-a9ce-efcf9ac15803",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 400,
+      "durationMs": 16.662,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 10.401
+      }
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "event": "http_request",
+      "requestId": "d65db593-5486-467e-8a22-2b4ce21c7cd3",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 400,
+      "durationMs": 4.737
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "event": "http_request",
+      "requestId": "99b565a7-69a1-4b48-8540-0a6497cc198c",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 400,
+      "durationMs": 4.742
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "event": "http_request",
+      "requestId": "2caf124e-016d-49f6-8efe-722663369a5f",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 400,
+      "durationMs": 3.897
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "event": "http_request",
+      "requestId": "f575d228-281b-4d82-b87e-3784e75219af",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 400,
+      "durationMs": 4.793
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "event": "http_request",
+      "requestId": "b777e2f3-a50f-402c-8b30-b68df806bc53",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 400,
+      "durationMs": 7.642
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "event": "http_request",
+      "requestId": "9d847e88-222a-45c7-8bca-453c6d825ba3",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 400,
+      "durationMs": 4.593
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "event": "http_request",
+      "requestId": "d395292b-70b3-4f6f-b49a-890dce5721b2",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 400,
+      "durationMs": 4.125
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "event": "http_request",
+      "requestId": "c010195f-3128-43f3-b651-d8395355e84f",
+      "method": "GET",
+      "path": "/api/rooms/not-a-uuid",
+      "status": 400,
+      "durationMs": 17.952
+    },
+    {
+      "case": "11 人数及请求结构校验",
+      "event": "http_request",
+      "requestId": "f6e2db59-9462-4b05-96db-381406d74e20",
+      "method": "GET",
+      "path": "/api/rooms/cfe82484-502f-4445-9a47-6d79f4c6799b",
+      "status": 404,
+      "durationMs": 36.959
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "event": "http_request",
+      "requestId": "495c6925-5c22-49e7-9796-df93bc732173",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 400,
+      "durationMs": 5.452
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "event": "http_request",
+      "requestId": "fc0d8e36-741c-464e-a459-7a8cb64dd096",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 400,
+      "durationMs": 4.61
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "event": "http_request",
+      "requestId": "8ca16030-3275-4d59-b109-aa35f8878480",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 400,
+      "durationMs": 6.069,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 1.289
+      }
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "event": "http_request",
+      "requestId": "d38b1ccb-3e8b-4be3-bc02-f2e5f8c572cf",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 400,
+      "durationMs": 5.181
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "event": "http_request",
+      "requestId": "eb642d01-f128-4572-b58d-9dcb42c4f1d6",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 400,
+      "durationMs": 5.788,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 1.622
+      }
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "event": "http_request",
+      "requestId": "5a8a77d9-0ef2-4338-b2b9-56ff018aca05",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 400,
+      "durationMs": 3.996
+    },
+    {
+      "case": "12 日期窗口与实际日历校验",
+      "event": "http_request",
+      "requestId": "30f1d462-5e66-4e4f-b448-1c2bf21f6858",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 46.064,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 41.859
+      }
+    },
+    {
+      "case": "13 每周开放与临时封闭覆盖",
+      "event": "http_request",
+      "requestId": "f9dc9795-c8f7-454b-9614-cf5d130ea4e9",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 13.605,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 8.465
+      }
+    },
+    {
+      "case": "13 每周开放与临时封闭覆盖",
+      "event": "http_request",
+      "requestId": "491bd80c-8d99-4f0e-9461-ad99ddfbd061",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 8.544,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 4.275
+      }
+    },
+    {
+      "case": "13 每周开放与临时封闭覆盖",
+      "event": "http_request",
+      "requestId": "63095af2-fcf8-4c25-95cd-17224119d276",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 200,
+      "durationMs": 37.894
+    },
+    {
+      "case": "13 每周开放与临时封闭覆盖",
+      "event": "http_request",
+      "requestId": "01b8198c-d63a-4a87-96a7-ff29ad82fa2d",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 19.645,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 14.502
+      }
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "event": "http_request",
+      "requestId": "db7898ab-14b0-4516-8557-9e8a812bc324",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 53.151,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 47.295
+      }
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "event": "http_request",
+      "requestId": "02bfca5a-728b-4ba8-b240-35851a43dc49",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 7.024,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 2.431
+      }
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "event": "http_request",
+      "requestId": "cb4b0585-9afc-4b34-ac26-794572bf529c",
+      "method": "DELETE",
+      "path": "/api/reservations/9f988208-1c0f-48e3-ae1e-861bb69b6882",
+      "status": 409,
+      "durationMs": 8.693,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 3.004
+      }
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "event": "http_request",
+      "requestId": "bc4c603b-77f9-4b20-9484-f98e6754c8bc",
+      "method": "PATCH",
+      "path": "/api/reservations/9f988208-1c0f-48e3-ae1e-861bb69b6882",
+      "status": 409,
+      "durationMs": 8.575,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 3.199
+      }
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "event": "http_request",
+      "requestId": "19ff02ed-e10d-4903-bdcf-33d45e0d6c3f",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 200,
+      "durationMs": 17.014
+    },
+    {
+      "case": "14 开始前一毫秒、开始时刻与完成投影",
+      "event": "http_request",
+      "requestId": "2386abb6-182c-4004-96e0-5d578d913357",
+      "method": "GET",
+      "path": "/api/me/reservations",
+      "status": 200,
+      "durationMs": 8.392
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "event": "http_request",
+      "requestId": "a81271a9-82d6-4a95-96fc-12db2a6a9dc4",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 46.642,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 40.882
+      }
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "event": "http_request",
+      "requestId": "42b36a76-7cf3-42b8-a7d8-981a3503baac",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 16.154,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 10.78
+      }
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "event": "http_request",
+      "requestId": "4b217f30-31cb-470a-b269-4cc8395e9f70",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 14.707,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 9.81
+      }
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "event": "http_request",
+      "requestId": "a7cde631-ec47-46ad-a2f2-628e02d1a495",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 14.013,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 9.589
+      }
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "event": "http_request",
+      "requestId": "dcc9631e-25c8-46cc-8e9a-53565d385094",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 8.164,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 4.491
+      }
+    },
+    {
+      "case": "15 未来配额及进行中预约的计数",
+      "event": "http_request",
+      "requestId": "a6c4f169-d5d1-4860-8720-756bc45db906",
+      "method": "GET",
+      "path": "/api/me/reservations",
+      "status": 200,
+      "durationMs": 8.505
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "918fb734-c180-40ef-88f5-4688903b99bf",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 67.007,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 44.106
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "c4980366-e4e4-4886-aa66-811794e0c3cb",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 119.981,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 28.566
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "5ac4299d-ae3f-4211-92cc-6f3dbd355305",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 130.68,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 26.835
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "9d6468c6-d9b1-4cad-8407-7227ef1ab2b7",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 145.781,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 23.968
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "17f20f25-6c5e-4971-b519-bfbd788b7f78",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 157.085,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 21.034
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "6765c8a8-088f-4ba1-86ed-29d575303cab",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 166.348,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 20.754
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "fa45f1d1-1ac7-4380-875b-e8d262765c94",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 179.784,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 18.016
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "02a1afd6-fb47-4ab1-91a1-6c319b1e20ad",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 187.355,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 17.175
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "36e2d77c-c47e-4d4b-9eee-a9ccc9e2acee",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 59.426,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 46.77
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "4200eb68-56ec-4aaf-ad68-42a0a77e85e2",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 65.072,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 52.66
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "d4b08447-01dd-4101-9766-e97e696e62f4",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 62.727,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 48.387
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "2d0d6ccc-0466-4937-acdc-49bae3af2d48",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 67.368,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 55.514
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "9879fb88-4e86-4dbc-a49d-db952cf2fc44",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 63.506,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 47.747
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "fb6a8754-f872-47e2-b419-c8181a90da5d",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 63.317,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 44.351
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "aaf30740-fee2-479c-b6a0-2f6a071a0c3b",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 66.876,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 53.781
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "cc900a86-b77d-4468-acb6-d5ab76507c9f",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 66.85,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 53.152
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "ff045a49-1907-4c95-a724-2f84d0790e55",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 59.627,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 44.053
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "29e27e08-c9aa-4771-9f3c-23440a8a15b7",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 69.468,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 52.551
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "e57215cb-b58c-45e9-b983-e288cc489b96",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 69.247,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 48.996
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "f9569e5c-d10d-49c9-91bc-0b04bb3e7630",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 70.58,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 51.285
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "ad6d3edf-3fe7-4506-8ce2-464cb63c1c92",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 72.712,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 57.104
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "7670b6b4-f2ca-4043-a040-288a96e96b7c",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 68.587,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 48.367
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "cc427a5e-f4ef-432f-b720-c75c61ad93b7",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 71.294,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 51.007
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "b34d264a-12ab-4ca1-9a0d-d97c79eb7e75",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 71.225,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 50.644
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "44cf355d-e645-4b69-a579-244ce7e26ccd",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 43.154,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 32.062
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "232ec264-270e-4ee1-bda7-ada7db70e728",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 47.64,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 36.239
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "2c2c7fbe-a017-412c-b4c0-c41ec206adb3",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 46.128,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 31.255
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "6b1780b6-e349-4914-a81a-0209288fc4e9",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 47.64,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 34.332
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "0daa22fc-2c04-4f93-a126-f59d1d604f64",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 49.556,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 37.742
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "c36d2da4-e8da-4b67-a8d2-9710233beab4",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 52.482,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 41.739
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "9933c785-db88-4164-93be-0e5ba9c9d21d",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 50.398,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 37.931
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "ac531bd3-1a98-49d9-a4f9-8077b5ab82aa",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 50.026,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 34.157
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "d1c41e97-79e2-4262-8712-9f654f3e1a1c",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 34.837,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 24.715
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "508262ed-a7d1-4e64-9dfa-1caf6bf9d8a9",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 35.507,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 20.86
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "cd76b4b6-c048-4231-b204-00de282cdb7b",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 39.005,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 28.073
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "0072f30f-8b57-4035-8409-30e0e4e85320",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 38.445,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 26.404
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "cb348e21-f03a-4573-9f0e-c345d94f8783",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 38.343,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 24.738
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "7f6b6a01-a17a-40de-871a-dadb94fe915e",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 41.036,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 29.26
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "ba8f43ab-86fe-46a5-bc65-b1da6f42c2af",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 43.013,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 32.589
+      }
+    },
+    {
+      "case": "16 多账号并发争用房间，5批每批8请求",
+      "event": "http_request",
+      "requestId": "c5d3c38a-9d32-49be-a59f-331126a968ff",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 41.396,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 28.464
+      }
+    },
+    {
+      "case": "17 同账号并发争用不同房间同节次",
+      "event": "http_request",
+      "requestId": "6324ffa5-2f13-4857-9df4-24c9e86d80b4",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 34.291,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 29.069
+      }
+    },
+    {
+      "case": "17 同账号并发争用不同房间同节次",
+      "event": "http_request",
+      "requestId": "8f46caa8-d710-45e6-a02d-522fee3f57ec",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 63.488,
+      "transaction": {
+        "attempts": 2,
+        "serializationAborts": 1,
+        "deadlocks": 0,
+        "retries": 1,
+        "outcome": "business_conflict",
+        "durationMs": 56.469
+      }
+    },
+    {
+      "case": "17 同账号并发争用不同房间同节次",
+      "event": "http_request",
+      "requestId": "0c52498d-7069-424e-8621-5e33cac7d2e8",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 63.658,
+      "transaction": {
+        "attempts": 2,
+        "serializationAborts": 1,
+        "deadlocks": 0,
+        "retries": 1,
+        "outcome": "business_conflict",
+        "durationMs": 58.613
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "be331698-98c5-43ab-9df7-857f59a1847b",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 33.998,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 26.082
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "4269d961-999a-4519-8cfb-c171b96fe809",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 77.17,
+      "transaction": {
+        "attempts": 2,
+        "serializationAborts": 1,
+        "deadlocks": 0,
+        "retries": 1,
+        "outcome": "success",
+        "durationMs": 68.475
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "62b5a296-5eee-4784-b989-28c399368010",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 157.083,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 2,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "success",
+        "durationMs": 149.367
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "8c29c5d0-8565-49f9-aaf8-1c4c44a54b34",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 159.592,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 149.866
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "82ea85b5-cf31-4535-8055-d6503a102ffc",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 163.292,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 156.055
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "9dda2229-c11f-44a8-867d-c641911625df",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 161.249,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 152.201
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "ee676136-11f1-4760-8e3b-3732224d0132",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 47.206,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 36.441
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "e12272d9-56ec-4030-a0a0-e13ca792a8ac",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 83.383,
+      "transaction": {
+        "attempts": 2,
+        "serializationAborts": 1,
+        "deadlocks": 0,
+        "retries": 1,
+        "outcome": "success",
+        "durationMs": 70.98
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "a5a187de-811c-4090-8a4c-a622bb3705bf",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 163.01,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 2,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "success",
+        "durationMs": 150.293
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "8777961d-0d4d-49de-bfd3-e49e546f39f5",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 167.897,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 155.301
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "9b4f631d-6ead-4661-aaa4-2196e98e7a44",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 171.748,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 160.575
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "756f210d-437c-4071-9215-abc05cb8de15",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 172.503,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 160.025
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "8bed3620-a598-4330-9664-2252d5895ff7",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 36.957,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 28.116
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "a077adf8-3e52-4267-88b7-f46d3d479155",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 76.419,
+      "transaction": {
+        "attempts": 2,
+        "serializationAborts": 1,
+        "deadlocks": 0,
+        "retries": 1,
+        "outcome": "success",
+        "durationMs": 65.244
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "71ea1d23-8ed9-4059-99e1-7b0a87b16928",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 151.375,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 2,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "success",
+        "durationMs": 142.377
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "e6a300bf-04cd-4cf3-a611-869169ca29e3",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 156.847,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 148.13
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "fd7f4602-87bb-43ef-907c-8ef64d970fa0",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 154.294,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 144.143
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "4de92cd6-c1d8-4b88-817a-b1c3e436d07f",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 156.838,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 147.651
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "90fa85de-1309-481e-b50d-8d352f7ae44c",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 40.245,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 28.331
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "75dbf019-9b80-42aa-adc5-7c9e01cca906",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 84.165,
+      "transaction": {
+        "attempts": 2,
+        "serializationAborts": 1,
+        "deadlocks": 0,
+        "retries": 1,
+        "outcome": "success",
+        "durationMs": 71.666
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "d78468df-389f-45f9-83a1-26f396c2beff",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 162.241,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 153.712
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "824bf8e9-7c9b-41d9-85cf-6513ae3fb8b0",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 160.96,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 2,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "success",
+        "durationMs": 150.086
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "d145f963-80e4-4320-a67b-e66ddf67e217",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 162.072,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 152.06
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "1e289889-e427-46bb-89a8-bf50b8b648ee",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 166.253,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 156.864
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "c62cc6e7-3326-45de-8407-488b814eb7ad",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 43.097,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 32.726
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "f8dd5ddc-a2fd-4cc3-82f0-3a1cba2b7bdb",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 83.568,
+      "transaction": {
+        "attempts": 2,
+        "serializationAborts": 1,
+        "deadlocks": 0,
+        "retries": 1,
+        "outcome": "success",
+        "durationMs": 71.858
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "58d99efa-83ac-4e26-8b1d-c18f915aca47",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 158.679,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 2,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "success",
+        "durationMs": 147.036
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "d708b214-d131-4f82-b2b0-c34f67c572bc",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 166.089,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 156.866
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "f498eab8-0280-4274-8d06-7d5e217b3058",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 165.474,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 154.081
+      }
+    },
+    {
+      "case": "18 并发达到个人配额，5批每批6请求",
+      "event": "http_request",
+      "requestId": "e42986d8-be8c-4d3b-9bc7-aab1f9009e68",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 167.66,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 157.825
+      }
+    },
+    {
+      "case": "19 部分唯一索引与固定节次写权限",
+      "event": "http_request",
+      "requestId": "5ac37562-2753-4909-9ed6-6ff69e8baa33",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 32.465,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 27.931
+      }
+    },
+    {
+      "event": "controlled_retry",
+      "metrics": {
+        "attempts": 3,
+        "serializationAborts": 2,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "success",
+        "durationMs": 108.565
+      }
+    },
+    {
+      "event": "controlled_retry_exhausted",
+      "metrics": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 111.077
+      }
+    },
+    {
+      "case": "22 查询采用只读事务",
+      "event": "http_request",
+      "requestId": "f312baa4-61d9-41c5-8f3f-f98804f2160a",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 200,
+      "durationMs": 40.674
+    },
+    {
+      "case": "22 查询采用只读事务",
+      "event": "http_request",
+      "requestId": "9b23a44e-9ca3-412c-970a-6f6eb555b350",
+      "method": "GET",
+      "path": "/api/me/reservations",
+      "status": 200,
+      "durationMs": 8.408
+    },
+    {
+      "case": "22 查询采用只读事务",
+      "event": "http_request",
+      "requestId": "30001419-0c37-41d5-8bdf-08ccc967c1c8",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 15.783,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 11.55
+      }
+    },
+    {
+      "case": "22 查询采用只读事务",
+      "event": "http_request",
+      "requestId": "616b1ff9-ded4-4128-9855-075b09e815fd",
+      "method": "GET",
+      "path": "/api/me/reservations",
+      "status": 200,
+      "durationMs": 8.612
+    },
+    {
+      "case": "23 原始用途作为JSON数据返回与SQL参数绑定",
+      "event": "http_request",
+      "requestId": "77c6935f-5d9b-423f-bac3-c8bfe22b82e0",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 42.642,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 37.49
+      }
+    },
+    {
+      "case": "24 退出清除Cookie及服务端会话",
+      "event": "http_request",
+      "requestId": "7aa02f24-0cdf-4292-af49-7acd959b4e6e",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 5.681
+    },
+    {
+      "case": "24 退出清除Cookie及服务端会话",
+      "event": "http_request",
+      "requestId": "22784359-7541-456f-ae2b-b4c856c6ee39",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 78.425,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 4.363
+      }
+    },
+    {
+      "case": "24 退出清除Cookie及服务端会话",
+      "event": "http_request",
+      "requestId": "ae9b47d1-2057-4a23-8a1e-2cada4c5cbdd",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 95.562
+    },
+    {
+      "case": "24 退出清除Cookie及服务端会话",
+      "event": "http_request",
+      "requestId": "bac39435-420d-403e-8c0f-1ef60b51565c",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 204,
+      "durationMs": 14.278
+    },
+    {
+      "case": "24 退出清除Cookie及服务端会话",
+      "event": "http_request",
+      "requestId": "0bf2a63f-4df6-45f3-a4d5-f1c8c771df43",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 401,
+      "durationMs": 2.399
+    },
+    {
+      "case": "25 登录与注册共享限流",
+      "event": "http_request",
+      "requestId": "84e23d21-aa40-434c-8309-911c5a89595c",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 106.575
+    },
+    {
+      "case": "25 登录与注册共享限流",
+      "event": "http_request",
+      "requestId": "8b2d9e89-c058-44c4-b82f-191166477da6",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 401,
+      "durationMs": 137.928
+    },
+    {
+      "case": "25 登录与注册共享限流",
+      "event": "http_request",
+      "requestId": "1ca7fc36-926a-4e9d-831b-7d468ad2f9f0",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 401,
+      "durationMs": 70.804
+    },
+    {
+      "case": "25 登录与注册共享限流",
+      "event": "http_request",
+      "requestId": "ff0eae15-4d18-4d74-917f-25c3361afa55",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 429,
+      "durationMs": 46.148
+    },
+    {
+      "case": "26 应用重新创建后会话及预约持久保留",
+      "event": "http_request",
+      "requestId": "a77695e3-b9ac-4cc5-80a3-97058af8941e",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 55.463,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 50.281
+      }
+    },
+    {
+      "case": "26 应用重新创建后会话及预约持久保留",
+      "event": "http_request",
+      "requestId": "78f46720-88bc-4d5f-bb8f-794314036fbf",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 142.3
+    },
+    {
+      "case": "26 应用重新创建后会话及预约持久保留",
+      "event": "http_request",
+      "requestId": "2c04157f-486d-4496-8c92-509c873ae125",
+      "method": "GET",
+      "path": "/api/me/reservations",
+      "status": 200,
+      "durationMs": 68.125
+    },
+    {
+      "event": "process_restart_persistence",
+      "reservationId": "ddfc0cba-809f-4308-a94d-4d5fd34963c7",
+      "passed": true
+    },
+    {
+      "case": "28 HTTP重试耗尽响应与Retry-After",
+      "event": "http_request",
+      "requestId": "cce8978f-0296-46f6-a166-8c766315154a",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 503,
+      "durationMs": 231.077,
+      "transaction": {
+        "attempts": 3,
+        "serializationAborts": 3,
+        "deadlocks": 0,
+        "retries": 2,
+        "outcome": "failed",
+        "durationMs": 98.998
+      }
+    },
+    {
+      "case": "29 直接预约清理同时段候补及通知的事务一致性",
+      "event": "http_request",
+      "requestId": "40bef88f-9573-453b-90ad-194a1b32ee1f",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 127.11,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 118.334
+      }
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "event": "http_request",
+      "requestId": "88b783e5-c3cd-4a47-9ba8-59aa978eeb3f",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 6.033
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "event": "http_request",
+      "requestId": "a144511d-37d7-4509-ab7f-5a3241af8978",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 72.057,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 3.174
+      }
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "event": "http_request",
+      "requestId": "3b52c052-a9c6-4d8d-91e7-c5975002f950",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 81.436
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "event": "http_request",
+      "requestId": "d406b375-82e6-4d5a-99fb-b702820da120",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 204,
+      "durationMs": 4.467
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "event": "http_request",
+      "requestId": "3dca285a-50c4-41a4-869b-9419fdcfdc4d",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 401,
+      "durationMs": 2.201
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "event": "http_request",
+      "requestId": "86e0df01-6047-4cb2-b4da-ab662bb67476",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 22.493
+    },
+    {
+      "case": "30 退出与延迟会话查询并发时旧会话持续失效",
+      "event": "http_request",
+      "requestId": "745cfbec-4dc0-47c6-a01d-42ebfe1f6a82",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 401,
+      "durationMs": 2.793
+    },
+    {
+      "event": "logout_session_read_race",
+      "logoutStatus": 204,
+      "oldCookieBeforeRead": 401,
+      "delayedReadStatus": 200,
+      "oldCookieAfterRead": 401,
+      "oldSessionRows": 0,
+      "passed": true
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "event": "http_request",
+      "requestId": "cc54faf3-8652-426a-9deb-bbfa85533d22",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 3.885
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "event": "http_request",
+      "requestId": "de584fcc-902e-4ec7-8f93-ed0a0fce433f",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 70.392,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 3.778
+      }
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "event": "http_request",
+      "requestId": "caa4db3e-966b-4503-afa9-cb362b70d743",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 72.328
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "event": "http_request",
+      "requestId": "71d45b3d-acd1-4368-a740-7ea4f7196e47",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 71.698
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "event": "http_request",
+      "requestId": "d6e09174-dd86-45d0-8bab-123184e58fb6",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 401,
+      "durationMs": 1.967
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "event": "http_request",
+      "requestId": "2a47e945-41b2-432a-8d46-146a8c39ca7e",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 80.641
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "event": "http_request",
+      "requestId": "811641d2-aea9-4447-8f79-8d0b0edeb010",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 401,
+      "durationMs": 2.159
+    },
+    {
+      "case": "31 登录轮换与延迟会话查询并发时仅新会话有效",
+      "event": "http_request",
+      "requestId": "fadb43b3-e164-4949-a7ed-1a626c7a2c69",
+      "method": "GET",
+      "path": "/api/rooms",
+      "status": 200,
+      "durationMs": 11.082
+    },
+    {
+      "event": "login_rotation_session_read_race",
+      "loginStatus": 200,
+      "delayedReadStatus": 200,
+      "oldCookieAfterRead": 401,
+      "newCookieStatus": 200,
+      "authenticatedSessions": 1,
+      "passed": true
+    }
+  ]
+}
