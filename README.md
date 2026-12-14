@@ -23,11 +23,32 @@
 ## 开发入口
 
 - [前端开发说明](frontend/README.md) 包含前端目录说明、环境配置、启动方式、演示流程、构建和浏览器测试。
-- [后端开发说明](backend/README.md) 定义服务模块、开发顺序与配置交接内容，实际运行命令随实现补齐。
-- [数据库说明](database/README.md) 定义迁移和初始化文件的组织方式，执行命令随实现补齐。
+- [后端开发说明](backend/README.md) 包含真实服务、配置、事务及验收命令。
+- [数据库说明](database/README.md) 包含唯一建表及初始化入口，说明表结构和权限。
 - [共享文档索引](docs/README.md) 提供业务设计、联调清单与参考资料入口。
 
-当前已有前端和开发模拟接口，真实后端及数据库目录为待实现骨架。各模块 README 记录对应实现状态和验证范围。
+本地集成候选包含甲的前端及乙的26个真实API操作，数据库采用PostgreSQL。本轮基于甲仓库快照57b76479c7485c02cd07b31fb1b4c9bd88b18cc9整理，前端实现保持原样。远端Git操作继续等待用户指令。
+
+## 本地启动与双账号验证
+
+使用Node.js24、npm及PostgreSQL16。Windows环境从本目录执行：
+
+```powershell
+cd frontend
+npm ci --cache D:/web06-runtime/npm-cache
+npm run build
+cd ../backend
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-runtime.ps1
+npm start
+```
+
+浏览器访问 `http://127.0.0.1:3000/`，页面及API由同一Express服务提供。准备脚本将下载、依赖及数据库文件放在D盘。已有PostgreSQL的配置方式见后端README。源码压缩包保留依赖锁文件，解压后按上述命令安装和构建。
+
+普通窗口和无痕窗口分别注册并登录A、B，选择同一房间、同一未来节次。A提交预约后，B等待日程轮询显示占用，再勾选自动预约加入候补。A在“我的预约”取消，B轮询取得预约，并在候补历史及通知中核对结果。刷新页面或重启后端后继续查询记录。
+
+管理联调先注册账号，再从backend执行 `node --env-file=.env scripts/set-admin.js username`，刷新页面进入房间管理。先预览临时封闭的影响，再确认提交，受影响的用户可查看结果通知。解除封闭后检查日程及历史。
+
+完整页面验收命令为backend中的 `npm run test:browser:integrated`，使用独立测试库和本机Edge。API及并发验收使用 `npm test`，原始证据保存在backend/evidence。当前前端草稿恢复观察见[联调建议](docs/前端联调建议.md)。
 
 ## 产品功能
 

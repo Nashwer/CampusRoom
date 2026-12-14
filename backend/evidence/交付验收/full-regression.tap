@@ -1,0 +1,667 @@
+TAP version 13
+# Subtest: 第一层真实PostgreSQL与HTTP验收
+    # Subtest: 01 配置、固定节次及上海日期跨日
+    ok 1 - 01 配置、固定节次及上海日期跨日
+      ---
+      duration_ms: 98.9768
+      type: 'test'
+      ...
+    # Subtest: 02 匿名会话、Cookie与登录标识轮换
+    ok 2 - 02 匿名会话、Cookie与登录标识轮换
+      ---
+      duration_ms: 73.6428
+      type: 'test'
+      ...
+    # Subtest: 03 密码哈希与统一登录失败响应
+    ok 3 - 03 密码哈希与统一登录失败响应
+      ---
+      duration_ms: 163.8809
+      type: 'test'
+      ...
+    # Subtest: 04 注册字段校验及角色注入
+    ok 4 - 04 注册字段校验及角色注入
+      ---
+      duration_ms: 206.7723
+      type: 'test'
+      ...
+    # Subtest: 05 CSRF令牌与来源逐项检查
+    ok 5 - 05 CSRF令牌与来源逐项检查
+      ---
+      duration_ms: 325.4849
+      type: 'test'
+      ...
+    # Subtest: 06 匿名访问与普通用户管理权限
+    ok 6 - 06 匿名访问与普通用户管理权限
+      ---
+      duration_ms: 110.6896
+      type: 'test'
+      ...
+    # Subtest: 07 双账号预约、修改、取消及幂等
+    ok 7 - 07 双账号预约、修改、取消及幂等
+      ---
+      duration_ms: 408.8937
+      type: 'test'
+      ...
+    # Subtest: 08 申请归属检查与个人记录隔离
+    ok 8 - 08 申请归属检查与个人记录隔离
+      ---
+      duration_ms: 261.9443
+      type: 'test'
+      ...
+    # Subtest: 09 日程隐私、本人标识与分页
+    ok 9 - 09 日程隐私、本人标识与分页
+      ---
+      duration_ms: 373.5671
+      type: 'test'
+      ...
+    # Subtest: 10 同账号同时段唯一与重复提交
+    ok 10 - 10 同账号同时段唯一与重复提交
+      ---
+      duration_ms: 270.3506
+      type: 'test'
+      ...
+    # Subtest: 11 人数及请求结构校验
+    ok 11 - 11 人数及请求结构校验
+      ---
+      duration_ms: 315.2339
+      type: 'test'
+      ...
+    # Subtest: 12 日期窗口与实际日历校验
+    ok 12 - 12 日期窗口与实际日历校验
+      ---
+      duration_ms: 281.1588
+      type: 'test'
+      ...
+    # Subtest: 13 每周开放与临时封闭覆盖
+    ok 13 - 13 每周开放与临时封闭覆盖
+      ---
+      duration_ms: 288.0011
+      type: 'test'
+      ...
+    # Subtest: 14 开始前一毫秒、开始时刻与完成投影
+    ok 14 - 14 开始前一毫秒、开始时刻与完成投影
+      ---
+      duration_ms: 319.0658
+      type: 'test'
+      ...
+    # Subtest: 15 未来配额及进行中预约的计数
+    ok 15 - 15 未来配额及进行中预约的计数
+      ---
+      duration_ms: 305.1956
+      type: 'test'
+      ...
+    # Subtest: 16 多账号并发争用房间，5批每批8请求
+    ok 16 - 16 多账号并发争用房间，5批每批8请求
+      ---
+      duration_ms: 721.6658
+      type: 'test'
+      ...
+    # Subtest: 17 同账号并发争用不同房间同节次
+    ok 17 - 17 同账号并发争用不同房间同节次
+      ---
+      duration_ms: 259.2035
+      type: 'test'
+      ...
+    # Subtest: 18 并发达到个人配额，5批每批6请求
+    ok 18 - 18 并发达到个人配额，5批每批6请求
+      ---
+      duration_ms: 1897.7065
+      type: 'test'
+      ...
+    # Subtest: 19 部分唯一索引与固定节次写权限
+    ok 19 - 19 部分唯一索引与固定节次写权限
+      ---
+      duration_ms: 323.5301
+      type: 'test'
+      ...
+    # Subtest: 20 完整事务重试与通知原子回滚
+    ok 20 - 20 完整事务重试与通知原子回滚
+      ---
+      duration_ms: 274.2091
+      type: 'test'
+      ...
+    # Subtest: 21 重试耗尽边界与事务回滚
+    ok 21 - 21 重试耗尽边界与事务回滚
+      ---
+      duration_ms: 245.208
+      type: 'test'
+      ...
+    # Subtest: 22 查询采用只读事务
+    ok 22 - 22 查询采用只读事务
+      ---
+      duration_ms: 179.8748
+      type: 'test'
+      ...
+    # Subtest: 23 原始用途作为JSON数据返回与SQL参数绑定
+    ok 23 - 23 原始用途作为JSON数据返回与SQL参数绑定
+      ---
+      duration_ms: 154.4238
+      type: 'test'
+      ...
+    # Subtest: 24 退出清除Cookie及服务端会话
+    ok 24 - 24 退出清除Cookie及服务端会话
+      ---
+      duration_ms: 306.7273
+      type: 'test'
+      ...
+    # Subtest: 25 登录与注册共享限流
+    ok 25 - 25 登录与注册共享限流
+      ---
+      duration_ms: 922.6203
+      type: 'test'
+      ...
+    # Subtest: 26 应用重新创建后会话及预约持久保留
+    ok 26 - 26 应用重新创建后会话及预约持久保留
+      ---
+      duration_ms: 700.4068
+      type: 'test'
+      ...
+    # Subtest: 27 独立Node进程退出后重启查询
+    ok 27 - 27 独立Node进程退出后重启查询
+      ---
+      duration_ms: 2295.88
+      type: 'test'
+      ...
+    # Subtest: 28 HTTP重试耗尽响应与Retry-After
+    ok 28 - 28 HTTP重试耗尽响应与Retry-After
+      ---
+      duration_ms: 894.5759
+      type: 'test'
+      ...
+    # Subtest: 29 直接预约清理同时段候补及通知的事务一致性
+    ok 29 - 29 直接预约清理同时段候补及通知的事务一致性
+      ---
+      duration_ms: 371.6387
+      type: 'test'
+      ...
+    # Subtest: 30 退出与延迟会话查询并发时旧会话持续失效
+    ok 30 - 30 退出与延迟会话查询并发时旧会话持续失效
+      ---
+      duration_ms: 410.9528
+      type: 'test'
+      ...
+    # Subtest: 31 登录轮换与延迟会话查询并发时仅新会话有效
+    ok 31 - 31 登录轮换与延迟会话查询并发时仅新会话有效
+      ---
+      duration_ms: 432.5468
+      type: 'test'
+      ...
+    1..31
+ok 1 - 第一层真实PostgreSQL与HTTP验收
+  ---
+  duration_ms: 16149.1581
+  type: 'test'
+  ...
+# Subtest: 第二层真实数据库及候补递补验收
+    # Subtest: 01 A取消后B取得预约，状态及通知对应
+    ok 1 - 01 A取消后B取得预约，状态及通知对应
+      ---
+      duration_ms: 375.0344
+      type: 'test'
+      ...
+    # Subtest: 02 按入队序号依次递补B和C
+    ok 2 - 02 按入队序号依次递补B和C
+      ---
+      duration_ms: 309.8201
+      type: 'test'
+      ...
+    # Subtest: 03 主动退出及重复退出保持原结果
+    ok 3 - 03 主动退出及重复退出保持原结果
+      ---
+      duration_ms: 313.496
+      type: 'test'
+      ...
+    # Subtest: 04 空闲拒绝候补及重复入队校验
+    ok 4 - 04 空闲拒绝候补及重复入队校验
+      ---
+      duration_ms: 215.4853
+      type: 'test'
+      ...
+    # Subtest: 05 加入前检查本人同时段预约
+    ok 5 - 05 加入前检查本人同时段预约
+      ---
+      duration_ms: 307.656
+      type: 'test'
+      ...
+    # Subtest: 06 有效候补配额为5
+    ok 6 - 06 有效候补配额为5
+      ---
+      duration_ms: 555.7705
+      type: 'test'
+      ...
+    # Subtest: 07 直接预约清理本人同时段的两条候补
+    ok 7 - 07 直接预约清理本人同时段的两条候补
+      ---
+      duration_ms: 404.3118
+      type: 'test'
+      ...
+    # Subtest: 08 递补成功清理其他房间候补并通知
+    ok 8 - 08 递补成功清理其他房间候补并通知
+      ---
+      duration_ms: 374.3983
+      type: 'test'
+      ...
+    # Subtest: 09 队首等待期间达到预约上限后顺延C
+    ok 9 - 09 队首等待期间达到预约上限后顺延C
+      ---
+      duration_ms: 447.4705
+      type: 'test'
+      ...
+    # Subtest: 10 递补时复核人数，夹具调整容量后顺延
+    ok 10 - 10 递补时复核人数，夹具调整容量后顺延
+      ---
+      duration_ms: 383.2506
+      type: 'test'
+      ...
+    # Subtest: 11 递补时重验同时段预约，夹具构造资格变化
+    ok 11 - 11 递补时重验同时段预约，夹具构造资格变化
+      ---
+      duration_ms: 426.0524
+      type: 'test'
+      ...
+    # Subtest: 12 递补前复核开放状态并结束受影响候补
+    ok 12 - 12 递补前复核开放状态并结束受影响候补
+      ---
+      duration_ms: 378.6424
+      type: 'test'
+      ...
+    # Subtest: 13 截止前一毫秒可入队，恰好截止停止递补
+    ok 13 - 13 截止前一毫秒可入队，恰好截止停止递补
+      ---
+      duration_ms: 427.7336
+      type: 'test'
+      ...
+    # Subtest: 14 候补截止后仍可直接预约至开始前
+    ok 14 - 14 候补截止后仍可直接预约至开始前
+      ---
+      duration_ms: 394.6497
+      type: 'test'
+      ...
+    # Subtest: 15 过期候补退出与重复退出返回既有终态
+    ok 15 - 15 过期候补退出与重复退出返回既有终态
+      ---
+      duration_ms: 316.3014
+      type: 'test'
+      ...
+    # Subtest: 16 已递补候补再次退出保留已取得的预约
+    ok 16 - 16 已递补候补再次退出保留已取得的预约
+      ---
+      duration_ms: 355.6406
+      type: 'test'
+      ...
+    # Subtest: 17 通知写入故障时整个取消与递补回滚
+    ok 17 - 17 通知写入故障时整个取消与递补回滚
+      ---
+      duration_ms: 432.1881
+      type: 'test'
+      ...
+    # Subtest: 18 八次并发取消仅递补一次并生成一条结果通知
+    ok 18 - 18 八次并发取消仅递补一次并生成一条结果通知
+      ---
+      duration_ms: 582.5807
+      type: 'test'
+      ...
+    # Subtest: 19 取消与新入队交错，10批每批2请求
+    ok 19 - 19 取消与新入队交错，10批每批2请求
+      ---
+      duration_ms: 3938.1037
+      type: 'test'
+      ...
+    # Subtest: 20 同账号八次并发入队保留一条有效候补
+    ok 20 - 20 同账号八次并发入队保留一条有效候补
+      ---
+      duration_ms: 714.5756
+      type: 'test'
+      ...
+    # Subtest: 21 六次并发加入候补保持配额上限
+    ok 21 - 21 六次并发加入候补保持配额上限
+      ---
+      duration_ms: 704.9928
+      type: 'test'
+      ...
+    # Subtest: 22 同时取消两间房保持用户同节次唯一，5批每批2请求
+    ok 22 - 22 同时取消两间房保持用户同节次唯一，5批每批2请求
+      ---
+      duration_ms: 2284.4516
+      type: 'test'
+      ...
+    # Subtest: 23 通知归属、已读幂等及分页
+    ok 23 - 23 通知归属、已读幂等及分页
+      ---
+      duration_ms: 509.9481
+      type: 'test'
+      ...
+    # Subtest: 24 个人快照限制最近20条通知并返回未读总数
+    ok 24 - 24 个人快照限制最近20条通知并返回未读总数
+      ---
+      duration_ms: 244.7745
+      type: 'test'
+      ...
+    # Subtest: 25 条件请求支持弱标签、列表与通配符，304正文为空
+    ok 25 - 25 条件请求支持弱标签、列表与通配符，304正文为空
+      ---
+      duration_ms: 443.1057
+      type: 'test'
+      ...
+    # Subtest: 26 ETag绑定用户及URL，认证在条件请求前执行
+    ok 26 - 26 ETag绑定用户及URL，认证在条件请求前执行
+      ---
+      duration_ms: 278.0052
+      type: 'test'
+      ...
+    # Subtest: 27 截止时间跨越触发快照ETag变化，GET保留持久状态
+    ok 27 - 27 截止时间跨越触发快照ETag变化，GET保留持久状态
+      ---
+      duration_ms: 364.6051
+      type: 'test'
+      ...
+    # Subtest: 28 预约开始及结束引起个人快照变化
+    ok 28 - 28 预约开始及结束引起个人快照变化
+      ---
+      duration_ms: 344.6287
+      type: 'test'
+      ...
+    # Subtest: 29 新通知及已读状态参与ETag计算
+    ok 29 - 29 新通知及已读状态参与ETag计算
+      ---
+      duration_ms: 536.8057
+      type: 'test'
+      ...
+    # Subtest: 30 候补接口权限与CSRF检查
+    ok 30 - 30 候补接口权限与CSRF检查
+      ---
+      duration_ms: 356.9905
+      type: 'test'
+      ...
+    # Subtest: 31 独立Node进程重启后继续候补并查询递补结果
+    ok 31 - 31 独立Node进程重启后继续候补并查询递补结果
+      ---
+      duration_ms: 3702.7036
+      type: 'test'
+      ...
+    # Subtest: 32 预约配额已满仍可加入其他时段候补
+    ok 32 - 32 预约配额已满仍可加入其他时段候补
+      ---
+      duration_ms: 308.9912
+      type: 'test'
+      ...
+    # Subtest: 33 已过期候补退出有效配额
+    ok 33 - 33 已过期候补退出有效配额
+      ---
+      duration_ms: 500.028
+      type: 'test'
+      ...
+    # Subtest: 34 并发入队后按服务器序号逐个递补
+    ok 34 - 34 并发入队后按服务器序号逐个递补
+      ---
+      duration_ms: 4371.7608
+      type: 'test'
+      ...
+    # Subtest: 35 成功、业务回滚及完整重试后释放协调锁
+    ok 35 - 35 成功、业务回滚及完整重试后释放协调锁
+      ---
+      duration_ms: 349.4871
+      type: 'test'
+      ...
+    # Subtest: 36 协调锁等待超时返回503且释放已取得的锁
+    ok 36 - 36 协调锁等待超时返回503且释放已取得的锁
+      ---
+      duration_ms: 1402.6477
+      type: 'test'
+      ...
+    # Subtest: 37 两个后端实例共用数据库协调同一候补队列
+    ok 37 - 37 两个后端实例共用数据库协调同一候补队列
+      ---
+      duration_ms: 1395.0383
+      type: 'test'
+      ...
+    1..37
+ok 2 - 第二层真实数据库及候补递补验收
+  ---
+  duration_ms: 31595.7913
+  type: 'test'
+  ...
+# Subtest: 第三层管理与预览事务验收
+    # Subtest: 01 八个管理操作均检查身份和角色，包含路径大小写
+    ok 1 - 01 八个管理操作均检查身份和角色，包含路径大小写
+      ---
+      duration_ms: 352.5748
+      type: 'test'
+      ...
+    # Subtest: 02 管理员脚本要求数据库所有者及已注册账号
+    ok 2 - 02 管理员脚本要求数据库所有者及已注册账号
+      ---
+      duration_ms: 528.0595
+      type: 'test'
+      ...
+    # Subtest: 03 管理写操作检查CSRF令牌和来源
+    ok 3 - 03 管理写操作检查CSRF令牌和来源
+      ---
+      duration_ms: 273.8971
+      type: 'test'
+      ...
+    # Subtest: 04 管理房间列表与分页
+    ok 4 - 04 管理房间列表与分页
+      ---
+      duration_ms: 637.3452
+      type: 'test'
+      ...
+    # Subtest: 05 新房间默认关闭，配置每周规律后可预约
+    ok 5 - 05 新房间默认关闭，配置每周规律后可预约
+      ---
+      duration_ms: 790.843
+      type: 'test'
+      ...
+    # Subtest: 06 修改房间资料并在公共详情中读取
+    ok 6 - 06 修改房间资料并在公共详情中读取
+      ---
+      duration_ms: 522.6989
+      type: 'test'
+      ...
+    # Subtest: 07 删除空房间及其每周规律
+    ok 7 - 07 删除空房间及其每周规律
+      ---
+      duration_ms: 304.1311
+      type: 'test'
+      ...
+    # Subtest: 08 取消后的预约历史继续阻止删除房间
+    ok 8 - 08 取消后的预约历史继续阻止删除房间
+      ---
+      duration_ms: 413.216
+      type: 'test'
+      ...
+    # Subtest: 09 候补历史及已解除封闭继续保留房间
+    ok 9 - 09 候补历史及已解除封闭继续保留房间
+      ---
+      duration_ms: 348.8299
+      type: 'test'
+      ...
+    # Subtest: 10 降低容量检查未来预约并保持修改原子性
+    ok 10 - 10 降低容量检查未来预约并保持修改原子性
+      ---
+      duration_ms: 291.9846
+      type: 'test'
+      ...
+    # Subtest: 11 降低容量检查有效候补人数
+    ok 11 - 11 降低容量检查有效候补人数
+      ---
+      duration_ms: 360.4929
+      type: 'test'
+      ...
+    # Subtest: 12 容量检查保留进行中预约及过期候补事实
+    ok 12 - 12 容量检查保留进行中预约及过期候补事实
+      ---
+      duration_ms: 289.1817
+      type: 'test'
+      ...
+    # Subtest: 13 每周规律要求完整七日并规范化顺序
+    ok 13 - 13 每周规律要求完整七日并规范化顺序
+      ---
+      duration_ms: 284.6458
+      type: 'test'
+      ...
+    # Subtest: 14 影响预览只读且操作标志为受限状态
+    ok 14 - 14 影响预览只读且操作标志为受限状态
+      ---
+      duration_ms: 321.2837
+      type: 'test'
+      ...
+    # Subtest: 15 封闭同时取消预约并结束两条候补，写入三条通知
+    ok 15 - 15 封闭同时取消预约并结束两条候补，写入三条通知
+      ---
+      duration_ms: 615.2992
+      type: 'test'
+      ...
+    # Subtest: 16 每周变更只处理关闭节次的未来申请
+    ok 16 - 16 每周变更只处理关闭节次的未来申请
+      ---
+      duration_ms: 608.5125
+      type: 'test'
+      ...
+    # Subtest: 17 解除封闭恢复规律并保留原申请终态
+    ok 17 - 17 解除封闭恢复规律并保留原申请终态
+      ---
+      duration_ms: 487.0995
+      type: 'test'
+      ...
+    # Subtest: 18 相交封闭及重复解除得到业务冲突
+    ok 18 - 18 相交封闭及重复解除得到业务冲突
+      ---
+      duration_ms: 338.9645
+      type: 'test'
+      ...
+    # Subtest: 19 预览绑定管理员与房间并检查签名
+    ok 19 - 19 预览绑定管理员与房间并检查签名
+      ---
+      duration_ms: 292.6603
+      type: 'test'
+      ...
+    # Subtest: 20 预览绑定变更内容并接受等价节次排序
+    ok 20 - 20 预览绑定变更内容并接受等价节次排序
+      ---
+      duration_ms: 284.1479
+      type: 'test'
+      ...
+    # Subtest: 21 预览恰好十分钟过期，截止前一毫秒可提交
+    ok 21 - 21 预览恰好十分钟过期，截止前一毫秒可提交
+      ---
+      duration_ms: 290.9
+      type: 'test'
+      ...
+    # Subtest: 22 配置版本变化使其他预览过时
+    ok 22 - 22 配置版本变化使其他预览过时
+      ---
+      duration_ms: 370.4645
+      type: 'test'
+      ...
+    # Subtest: 23 预览后新增预约需要重新确认
+    ok 23 - 23 预览后新增预约需要重新确认
+      ---
+      duration_ms: 294.9819
+      type: 'test'
+      ...
+    # Subtest: 24 同一时刻修改用途及主动取消均使预览过时
+    ok 24 - 24 同一时刻修改用途及主动取消均使预览过时
+      ---
+      duration_ms: 419.3273
+      type: 'test'
+      ...
+    # Subtest: 25 入队及退出改变影响清单
+    ok 25 - 25 入队及退出改变影响清单
+      ---
+      duration_ms: 448.7645
+      type: 'test'
+      ...
+    # Subtest: 26 时间边界经过后重算预览，保留进行中事实
+    ok 26 - 26 时间边界经过后重算预览，保留进行中事实
+      ---
+      duration_ms: 381.8673
+      type: 'test'
+      ...
+    # Subtest: 27 房间资料或容量变化使预览过时
+    ok 27 - 27 房间资料或容量变化使预览过时
+      ---
+      duration_ms: 287.33
+      type: 'test'
+      ...
+    # Subtest: 28 预览绑定数据库微秒精度的更新时间
+    ok 28 - 28 预览绑定数据库微秒精度的更新时间
+      ---
+      duration_ms: 357.3435
+      type: 'test'
+      ...
+    # Subtest: 29 二百条候补的预览令牌有界且通知批量原子提交
+    ok 29 - 29 二百条候补的预览令牌有界且通知批量原子提交
+      ---
+      duration_ms: 907.6424
+      type: 'test'
+      ...
+    # Subtest: 30 通知写入故障时配置及申请整批回滚
+    ok 30 - 30 通知写入故障时配置及申请整批回滚
+      ---
+      duration_ms: 608.8753
+      type: 'test'
+      ...
+    # Subtest: 31 管理操作更新用户日程及个人快照的ETag
+    ok 31 - 31 管理操作更新用户日程及个人快照的ETag
+      ---
+      duration_ms: 451.3733
+      type: 'test'
+      ...
+    # Subtest: 32 临时封闭提交与新预约竞争，八批每批两请求
+    ok 32 - 32 临时封闭提交与新预约竞争，八批每批两请求
+      ---
+      duration_ms: 2984.8603
+      type: 'test'
+      ...
+    # Subtest: 33 每周规律提交与新预约竞争，八批每批两请求
+    ok 33 - 33 每周规律提交与新预约竞争，八批每批两请求
+      ---
+      duration_ms: 3129.4887
+      type: 'test'
+      ...
+    # Subtest: 34 降低容量与新预约竞争，八批每批两请求
+    ok 34 - 34 降低容量与新预约竞争，八批每批两请求
+      ---
+      duration_ms: 2606.2944
+      type: 'test'
+      ...
+    # Subtest: 35 删除空房间与新预约竞争，八批每批两请求
+    ok 35 - 35 删除空房间与新预约竞争，八批每批两请求
+      ---
+      duration_ms: 2490.068
+      type: 'test'
+      ...
+    # Subtest: 36 两管理员并发提交及同一预览重复提交各生效一次
+    ok 36 - 36 两管理员并发提交及同一预览重复提交各生效一次
+      ---
+      duration_ms: 2493.3991
+      type: 'test'
+      ...
+    # Subtest: 37 Node进程重启后原预览仍可验证并提交
+    ok 37 - 37 Node进程重启后原预览仍可验证并提交
+      ---
+      duration_ms: 3181.6244
+      type: 'test'
+      ...
+    # Subtest: 38 管理请求字段、日期及节次格式校验
+    ok 38 - 38 管理请求字段、日期及节次格式校验
+      ---
+      duration_ms: 295.4488
+      type: 'test'
+      ...
+    1..38
+ok 3 - 第三层管理与预览事务验收
+  ---
+  duration_ms: 32782.6812
+  type: 'test'
+  ...
+1..3
+# tests 109
+# suites 0
+# pass 109
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82817.5628

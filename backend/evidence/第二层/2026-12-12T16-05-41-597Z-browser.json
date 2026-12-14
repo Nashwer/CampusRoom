@@ -1,0 +1,288 @@
+{
+  "batch": "2026-12-12T16-05-41-597Z",
+  "browser": "158.0.4370.45",
+  "scope": "已有Microsoft Edge的两个隔离浏览器上下文，通过fetch调用真实接口；页面业务UI由甲后续联调",
+  "results": [
+    {
+      "account": 0,
+      "registered": 201,
+      "loggedIn": 200,
+      "userId": "22d51c0b-44c0-4c88-8906-7d43311d2e80",
+      "cookieVisibleToScript": ""
+    },
+    {
+      "account": 1,
+      "registered": 201,
+      "loggedIn": 200,
+      "userId": "3846b099-716a-4927-aa7b-be4b70c41c3d",
+      "cookieVisibleToScript": ""
+    },
+    {
+      "scenario": "浏览器按配置的3秒间隔查询个人快照，304复用正文，取消后获取递补结果",
+      "passed": true,
+      "intervalMs": 3000,
+      "resultDelayMs": 3052.251,
+      "samples": [
+        {
+          "status": 304,
+          "bodyBytes": 0
+        },
+        {
+          "status": 200,
+          "bodyBytes": 963
+        }
+      ]
+    },
+    {
+      "scenario": "A预约，B候补，A取消后B自动取得预约，刷新后查询",
+      "passed": true,
+      "firstReservationId": "31e75a20-8d2d-48c0-8b35-7ad5ffec5b7a",
+      "promotedReservationId": "43749061-02a1-4cd9-b4cc-4468b2bc5eda",
+      "date": "2026-12-14"
+    }
+  ],
+  "browserErrors": [],
+  "logs": [
+    {
+      "event": "http_request",
+      "requestId": "fe9c4dd3-2064-43e2-aa3f-2c09b7fb08c1",
+      "method": "GET",
+      "path": "/api/config",
+      "status": 200,
+      "durationMs": 42.343
+    },
+    {
+      "event": "http_request",
+      "requestId": "ef1b477f-a311-4777-b449-3a716f771b99",
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 404,
+      "durationMs": 2.905
+    },
+    {
+      "event": "http_request",
+      "requestId": "56e0baeb-24ab-48cc-942b-831e560c14a8",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 180.125
+    },
+    {
+      "event": "http_request",
+      "requestId": "9bd4c2e3-d385-488b-b91e-c109cbd61560",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 173.555,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 14.61
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "57794ac7-ed6b-4c0a-811f-cbe816db88fb",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 121.625
+    },
+    {
+      "event": "http_request",
+      "requestId": "a9a16f63-c768-4e76-a68e-1db44b46b6ce",
+      "method": "GET",
+      "path": "/api/config",
+      "status": 200,
+      "durationMs": 3.172
+    },
+    {
+      "event": "http_request",
+      "requestId": "a9ea0ecb-d026-468a-8563-64145d13ee69",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 4.829
+    },
+    {
+      "event": "http_request",
+      "requestId": "74b23ad8-7af2-46af-80d6-b2f21c2c793d",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "durationMs": 71.855,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 2.711
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "692a766e-8a64-4427-9c47-aad824c4e45e",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "durationMs": 68.882
+    },
+    {
+      "event": "http_request",
+      "requestId": "a9235361-fcfe-4bb4-a5be-65f0d21bcc3d",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 200,
+      "durationMs": 113.33
+    },
+    {
+      "event": "http_request",
+      "requestId": "e9a76359-39fd-4eaf-bd00-7ae61207a319",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 201,
+      "durationMs": 99.941,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 20.947
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "16ee9a3a-af12-497f-876e-c0362bf49b63",
+      "method": "GET",
+      "path": "/api/schedule",
+      "status": 200,
+      "durationMs": 17.403
+    },
+    {
+      "event": "http_request",
+      "requestId": "904e8922-4c38-49ad-a6a5-c2b0cc3c11ad",
+      "method": "DELETE",
+      "path": "/api/reservations/31e75a20-8d2d-48c0-8b35-7ad5ffec5b7a",
+      "status": 403,
+      "durationMs": 93.558,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 3.823
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "24f7b113-47e2-4126-9b93-7a3373443476",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 409,
+      "durationMs": 10.487,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "business_conflict",
+        "durationMs": 5.183
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "4be09db7-d962-4552-8764-ffa417eeb2ac",
+      "method": "POST",
+      "path": "/api/waitlists",
+      "status": 201,
+      "durationMs": 88.731,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "coordinationWaitMs": 1.893,
+        "durationMs": 19.093
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "12b6413b-4a27-4ffd-be43-8b6cdbf71ef3",
+      "method": "GET",
+      "path": "/api/config",
+      "status": 200,
+      "durationMs": 3.708
+    },
+    {
+      "event": "http_request",
+      "requestId": "4cc0f80c-fd93-43a8-bd32-e887773e5445",
+      "method": "GET",
+      "path": "/api/me/state",
+      "status": 200,
+      "durationMs": 72.373
+    },
+    {
+      "event": "http_request",
+      "requestId": "43ecab96-0c41-4020-b8ba-232ccabcc27d",
+      "method": "GET",
+      "path": "/api/me/state",
+      "status": 304,
+      "durationMs": 15.087
+    },
+    {
+      "event": "http_request",
+      "requestId": "ba84784b-a717-49c7-bd09-ad5ca5e7a4a4",
+      "method": "DELETE",
+      "path": "/api/reservations/31e75a20-8d2d-48c0-8b35-7ad5ffec5b7a",
+      "status": 200,
+      "durationMs": 30.412,
+      "transaction": {
+        "attempts": 1,
+        "serializationAborts": 0,
+        "deadlocks": 0,
+        "retries": 0,
+        "outcome": "success",
+        "durationMs": 24.049
+      }
+    },
+    {
+      "event": "http_request",
+      "requestId": "39f27d14-0744-4fb2-a565-c0b8a1fb36fe",
+      "method": "GET",
+      "path": "/api/me/state",
+      "status": 200,
+      "durationMs": 45.14
+    },
+    {
+      "event": "http_request",
+      "requestId": "efed66f1-2232-4040-80b1-e2ddc9bbf31b",
+      "method": "GET",
+      "path": "/api/config",
+      "status": 200,
+      "durationMs": 4.845
+    },
+    {
+      "event": "http_request",
+      "requestId": "8dbb4692-4c98-4f83-b530-91b30b171ea9",
+      "method": "GET",
+      "path": "/api/me/reservations",
+      "status": 200,
+      "durationMs": 79.468
+    },
+    {
+      "event": "http_request",
+      "requestId": "1567df6f-32bf-4e99-a192-65ea3eeca514",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "status": 200,
+      "durationMs": 3.624
+    }
+  ]
+}

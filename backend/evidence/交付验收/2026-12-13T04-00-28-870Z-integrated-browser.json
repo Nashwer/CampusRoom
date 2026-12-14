@@ -1,0 +1,396 @@
+{
+  "batch": "2026-12-13T04-00-28-870Z",
+  "frontendBaseCommit": "57b76479c7485c02cd07b31fb1b4c9bd88b18cc9",
+  "sourceHashes": {
+    "../openapi.yaml": "f278f0f727fb35add106a5cee2e301590a8001c32045078f53c436c58bf4bba7",
+    "src/auth.js": "93df88331d3905373c46f5c1ccc87262faf2a809c9898a445bd511feebf1925a",
+    "src/db.js": "741af00803cb519db7e2eb80a511232bfd92700edee68fdd5037535a2d09b173",
+    "src/waitlist.js": "895378efdd60e9e5205e57f9eb05c1574089ee2786c97f7a8bcf2477d7fa55ea",
+    "src/app.js": "caa1b2941953ac908fddde02a9f22b58373ac20baeb6947f8d08da3d6f8d27cc",
+    "scripts/browser-integrated-smoke.js": "77dbf4ffece297ac4282841e672fa7a9eb2c10d60870500020d122a3992df520"
+  },
+  "database": "web06_test",
+  "browser": "158.0.4370.45",
+  "mock": false,
+  "checks": [
+    {
+      "name": "real_ui_booking_waitlist_promotion_notification_reload",
+      "passed": true
+    },
+    {
+      "name": "409_draft_observation",
+      "formClosed": true,
+      "purposePreserved": false
+    },
+    {
+      "name": "real_ui_admin_stale_preview_closure_release",
+      "passed": true
+    },
+    {
+      "name": "real_ui_logout",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "statusCounts": {
+    "200": 62,
+    "201": 6,
+    "204": 1,
+    "304": 17,
+    "409": 2
+  },
+  "http": [
+    {
+      "path": "/api/config",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/config",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/config",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/register",
+      "status": 201
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/config",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/reservations",
+      "status": 201
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/schedule",
+      "status": 304
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 304
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/waitlists",
+      "status": 201
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/reservations/faa42f73-a410-4bf5-b56e-41d9ed44f31d",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 304
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications/397b619e-085e-46bd-96af-5f070afe4fee",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "path": "/api/config",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/reservations",
+      "status": 409
+    },
+    {
+      "path": "/api/schedule",
+      "status": 304
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/admin/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/rooms/21347f9a-c23c-4689-a8a3-a1d34e871de1/weekly-openings",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/rooms/21347f9a-c23c-4689-a8a3-a1d34e871de1/closures",
+      "status": 200
+    },
+    {
+      "path": "/api/config",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/rooms/21347f9a-c23c-4689-a8a3-a1d34e871de1/availability-changes/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/reservations",
+      "status": 201
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/rooms/21347f9a-c23c-4689-a8a3-a1d34e871de1/availability-changes",
+      "status": 409
+    },
+    {
+      "path": "/api/admin/rooms/21347f9a-c23c-4689-a8a3-a1d34e871de1/availability-changes/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/rooms/21347f9a-c23c-4689-a8a3-a1d34e871de1/availability-changes",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/admin/rooms/21347f9a-c23c-4689-a8a3-a1d34e871de1/weekly-openings",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/rooms/21347f9a-c23c-4689-a8a3-a1d34e871de1/closures",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/rooms/21347f9a-c23c-4689-a8a3-a1d34e871de1/availability-changes/preview",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/rooms/21347f9a-c23c-4689-a8a3-a1d34e871de1/availability-changes",
+      "status": 200
+    },
+    {
+      "path": "/api/admin/rooms",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/schedule",
+      "status": 200
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/me/state",
+      "status": 304
+    },
+    {
+      "path": "/api/auth/logout",
+      "status": 204
+    },
+    {
+      "path": "/api/config",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/session",
+      "status": 200
+    }
+  ]
+}

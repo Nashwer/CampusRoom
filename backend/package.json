@@ -1,0 +1,32 @@
+{
+  "name": "campus-room-booking-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --watch --env-file=.env src/server.js",
+    "db:init": "node --env-file=.env scripts/init-db.js",
+    "check": "node --env-file=.env scripts/check.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "test:browser": "node scripts/browser-smoke.js",
+    "test:browser:admin": "node scripts/browser-admin-smoke.js",
+    "test:browser:integrated": "node scripts/browser-integrated-smoke.js"
+  },
+  "dependencies": {
+    "argon2": "0.45.2",
+    "connect-pg-simple": "10.0.0",
+    "express": "5.3.0",
+    "express-openapi-validator": "5.6.2",
+    "express-rate-limit": "8.7.6",
+    "express-session": "1.19.0",
+    "fresh": "2.0.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
